@@ -35,7 +35,8 @@ def is_quota(msg) -> bool:
     """한도 소진성 오류 판정 (reverify_suspect 와 동일 기준)."""
     m = str(msg).lower()
     return any(k in m for k in ("usage limit", "session limit", "rate limit", "quota",
-                                "limit reached", "too many requests", "429", "overloaded"))
+                                "limit reached", "too many requests", "429", "overloaded",
+                                "spend limit", "weekly limit"))
 
 
 def latest_snapshot(brand: str):

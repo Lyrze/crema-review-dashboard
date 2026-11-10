@@ -33,7 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_RETRIES = 8
 MAX_TOTAL_SECONDS = 24 * 3600
 # "resets 8:20pm" / "resets 8pm"(분 없음) / "resets at 8:20 PM" 등 허용
-RESET_RE = re.compile(r"resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)", re.IGNORECASE)
+# 2026-11: 주간 한도는 "resets Nov 10, 11am" 처럼 날짜가 붙는다 → 선택적 "월 일," 접두 허용
+RESET_RE = re.compile(r"resets\s+(?:at\s+)?(?:([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(?:at\s+)?)?"
+                      r"(\d{1,2})(?::(\d{2}))?\s*(am|pm)", re.IGNORECASE)
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
 def log(msg):
@@ -42,16 +46,24 @@ def log(msg):
 
 
 def parse_reset_time(text):
-    """'resets 12:30pm' 등에서 다음 도래 시각(datetime)을 계산. 이미 지난 시각이면 내일로."""
+    """'resets 12:30pm' 등에서 다음 도래 시각(datetime)을 계산. 이미 지난 시각이면 내일로.
+    'resets Nov 10, 11am'(주간 한도)처럼 날짜가 있으면 그 날짜로(지났으면 내년)."""
     m = RESET_RE.search(text)
     if not m:
         return None
-    hh, mm, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3).lower()
+    mon, day = m.group(1), m.group(2)
+    hh, mm, ap = int(m.group(3)), int(m.group(4) or 0), m.group(5).lower()
     if ap == "pm" and hh != 12:
         hh += 12
     if ap == "am" and hh == 12:
         hh = 0
     now = datetime.now()
+    mon_n = _MONTHS.get((mon or "")[:3].lower())
+    if mon_n and day:
+        target = now.replace(month=mon_n, day=int(day), hour=hh, minute=mm, second=0, microsecond=0)
+        if target <= now - timedelta(days=1):
+            target = target.replace(year=now.year + 1)
+        return target
     target = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     if target <= now:
         target += timedelta(days=1)

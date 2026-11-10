@@ -78,7 +78,7 @@ def reverify_month(brand: str, month: str, model: str, polarities: list) -> bool
         # 동일하게 보강(이 파일은 별도 로컬 사본이라 따로 반영 필요).
         return any(k in m for k in ("usage limit", "session limit", "rate limit", "quota",
                                     "limit reached", "too many requests", "429", "overloaded",
-                                    "spend limit"))
+                                    "spend limit", "weekly limit"))
 
     if not analyzer.health_check():
         err = getattr(analyzer, "last_error", None) or ""

@@ -1,0 +1,194 @@
+{
+  "brand": "슬룸",
+  "month": "2026-10",
+  "generated_at": "2026-11-06T10:32:02.006100",
+  "kpis": {
+    "total_reviews": 1490,
+    "avg_rating": 4.37,
+    "rating_distribution": {
+      "1": 73,
+      "2": 51,
+      "3": 133,
+      "4": 229,
+      "5": 1004
+    },
+    "photo_review_count": 414,
+    "photo_review_rate": 45.4,
+    "positive_count": 1013,
+    "neutral_count": 236,
+    "negative_count": 241,
+    "positive_rate": 67.99,
+    "negative_rate": 16.17,
+    "mom_review_change": 6,
+    "mom_review_change_pct": 0.4,
+    "mom_rating_change": -0.08
+  },
+  "timeline": [
+    {
+      "date": "2026-10-01",
+      "count": 53,
+      "avg_rating": 4.45
+    },
+    {
+      "date": "2026-10-02",
+      "count": 60,
+      "avg_rating": 4.42
+    },
+    {
+      "date": "2026-10-03",
+      "count": 41,
+      "avg_rating": 4.32
+    },
+    {
+      "date": "2026-10-04",
+      "count": 44,
+      "avg_rating": 4.05
+    },
+    {
+      "date": "2026-10-05",
+      "count": 45,
+      "avg_rating": 4.22
+    },
+    {
+      "date": "2026-10-06",
+      "count": 48,
+      "avg_rating": 4.5
+    },
+    {
+      "date": "2026-10-07",
+      "count": 49,
+      "avg_rating": 4.41
+    },
+    {
+      "date": "2026-10-08",
+      "count": 38,
+      "avg_rating": 4.37
+    },
+    {
+      "date": "2026-10-09",
+      "count": 47,
+      "avg_rating": 4.34
+    },
+    {
+      "date": "2026-10-10",
+      "count": 50,
+      "avg_rating": 4.44
+    },
+    {
+      "date": "2026-10-11",
+      "count": 41,
+      "avg_rating": 4.63
+    },
+    {
+      "date": "2026-10-12",
+      "count": 43,
+      "avg_rating": 4.49
+    },
+    {
+      "date": "2026-10-13",
+      "count": 47,
+      "avg_rating": 4.34
+    },
+    {
+      "date": "2026-10-14",
+      "count": 46,
+      "avg_rating": 4.17
+    },
+    {
+      "date": "2026-10-15",
+      "count": 46,
+      "avg_rating": 4.52
+    },
+    {
+      "date": "2026-10-16",
+      "count": 73,
+      "avg_rating": 4.16
+    },
+    {
+      "date": "2026-10-17",
+      "count": 38,
+      "avg_rating": 4.45
+    },
+    {
+      "date": "2026-10-18",
+      "count": 56,
+      "avg_rating": 4.38
+    },
+    {
+      "date": "2026-10-19",
+      "count": 38,
+      "avg_rating": 4.47
+    },
+    {
+      "date": "2026-10-20",
+      "count": 55,
+      "avg_rating": 4.44
+    },
+    {
+      "date": "2026-10-21",
+      "count": 38,
+      "avg_rating": 3.95
+    },
+    {
+      "date": "2026-10-22",
+      "count": 58,
+      "avg_rating": 4.66
+    },
+    {
+      "date": "2026-10-23",
+      "count": 61,
+      "avg_rating": 4.28
+    },
+    {
+      "date": "2026-10-24",
+      "count": 52,
+      "avg_rating": 4.48
+    },
+    {
+      "date": "2026-10-25",
+      "count": 53,
+      "avg_rating": 4.25
+    },
+    {
+      "date": "2026-10-26",
+      "count": 38,
+      "avg_rating": 3.92
+    },
+    {
+      "date": "2026-10-27",
+      "count": 38,
+      "avg_rating": 4.26
+    },
+    {
+      "date": "2026-10-28",
+      "count": 44,
+      "avg_rating": 4.43
+    },
+    {
+      "date": "2026-10-29",
+      "count": 60,
+      "avg_rating": 4.6
+    },
+    {
+      "date": "2026-10-30",
+      "count": 55,
+      "avg_rating": 4.4
+    },
+    {
+      "date": "2026-10-31",
+      "count": 35,
+      "avg_rating": 4.51
+    }
+  ],
+  "review_path_distribution": {
+    "기존리뷰": 789,
+    "모바일(팝업)": 37,
+    "모바일": 36,
+    "반응형(내리뷰)": 35,
+    "PC": 9,
+    "모바일(상품리뷰)": 5,
+    "PC(상품상세)": 1,
+    "스마트스토어": 301,
+    "쿠팡": 320
+  }
+}

@@ -1,0 +1,886 @@
+{
+  "brand": "슬룸",
+  "month": "2026-10",
+  "generated_at": "",
+  "source": "uncaptured_negative_neutral",
+  "uncaptured_total": 226,
+  "candidates": [
+    {
+      "word": "마사지 강도 약함",
+      "type": "improvement",
+      "count": 6,
+      "review_ids": [
+        "121886",
+        "121962",
+        "121923",
+        "121997",
+        "121963",
+        "121992"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지/진동 강도 약함",
+      "type": "complaint",
+      "count": 5,
+      "review_ids": [
+        "121439",
+        "121512",
+        "121501",
+        "121418",
+        "121447"
+      ],
+      "samples": []
+    },
+    {
+      "word": "리모컨 부재",
+      "type": "improvement",
+      "count": 4,
+      "review_ids": [
+        "121578",
+        "121575",
+        "121677",
+        "121577"
+      ],
+      "samples": []
+    },
+    {
+      "word": "소음 큼",
+      "type": "complaint",
+      "count": 4,
+      "review_ids": [
+        "122072",
+        "122089",
+        "122131",
+        "121678"
+      ],
+      "samples": []
+    },
+    {
+      "word": "안마 기능 품질 미흡",
+      "type": "complaint",
+      "count": 3,
+      "review_ids": [
+        "121503",
+        "121392",
+        "121536"
+      ],
+      "samples": []
+    },
+    {
+      "word": "소음이 심함",
+      "type": "complaint",
+      "count": 3,
+      "review_ids": [
+        "121489",
+        "121427",
+        "121543"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 효과 미흡",
+      "type": "complaint",
+      "count": 3,
+      "review_ids": [
+        "121814",
+        "121839",
+        "121490"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사용 후 통증 악화",
+      "type": "complaint",
+      "count": 3,
+      "review_ids": [
+        "121764",
+        "121761",
+        "121703"
+      ],
+      "samples": []
+    },
+    {
+      "word": "리모컨 없음/일체형 요청",
+      "type": "improvement",
+      "count": 3,
+      "review_ids": [
+        "121827",
+        "121829",
+        "121814"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사용 중 통증 유발",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "121440",
+        "121391"
+      ],
+      "samples": []
+    },
+    {
+      "word": "시원함 부족",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "122210",
+        "121411"
+      ],
+      "samples": []
+    },
+    {
+      "word": "소음/방음 개선 요청",
+      "type": "improvement",
+      "count": 2,
+      "review_ids": [
+        "121473",
+        "121463"
+      ],
+      "samples": []
+    },
+    {
+      "word": "충전식 미지원(유선 전원)",
+      "type": "improvement",
+      "count": 2,
+      "review_ids": [
+        "121516",
+        "121455"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사은품 누락",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "121754",
+        "121581"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사이즈/길이 부족",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "121687",
+        "121589"
+      ],
+      "samples": []
+    },
+    {
+      "word": "과대포장",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "121909",
+        "121910"
+      ],
+      "samples": []
+    },
+    {
+      "word": "배송 지연",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "122193",
+        "121925"
+      ],
+      "samples": []
+    },
+    {
+      "word": "포장 박스 크기 과함",
+      "type": "complaint",
+      "count": 2,
+      "review_ids": [
+        "122025",
+        "122023"
+      ],
+      "samples": []
+    },
+    {
+      "word": "벨크로/벨트 길이 부족",
+      "type": "improvement",
+      "count": 2,
+      "review_ids": [
+        "122144",
+        "122174"
+      ],
+      "samples": []
+    },
+    {
+      "word": "가격 부담",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121365"
+      ],
+      "samples": []
+    },
+    {
+      "word": "누워서 편하게 사용 불가",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121368"
+      ],
+      "samples": []
+    },
+    {
+      "word": "에어백 품질 부실",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121418"
+      ],
+      "samples": []
+    },
+    {
+      "word": "안마 강도 강화 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121422"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 효과 기대 이하",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121546"
+      ],
+      "samples": []
+    },
+    {
+      "word": "가로 방향 마사지 미지원",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121453"
+      ],
+      "samples": []
+    },
+    {
+      "word": "커버 분리세척 불가",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121455"
+      ],
+      "samples": []
+    },
+    {
+      "word": "버튼 위치 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121458"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 기능 기대 이하",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121468"
+      ],
+      "samples": []
+    },
+    {
+      "word": "실밥 뜯김(품질불량)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121474"
+      ],
+      "samples": []
+    },
+    {
+      "word": "받침대 흔들림",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121490"
+      ],
+      "samples": []
+    },
+    {
+      "word": "배터리 지속시간 개선 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121511"
+      ],
+      "samples": []
+    },
+    {
+      "word": "외관이 옷 입으면 티남",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121517"
+      ],
+      "samples": []
+    },
+    {
+      "word": "진동으로 멀미 유발",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121517"
+      ],
+      "samples": []
+    },
+    {
+      "word": "전원 자동 꺼짐 오류",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121548"
+      ],
+      "samples": []
+    },
+    {
+      "word": "반품 조건 까다로움",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121536"
+      ],
+      "samples": []
+    },
+    {
+      "word": "착용감 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121400"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 모드 다양성 부족",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121575"
+      ],
+      "samples": []
+    },
+    {
+      "word": "진동모드 효과 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121584"
+      ],
+      "samples": []
+    },
+    {
+      "word": "스트레칭 효과 부족",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121617"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사용시간 짧음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121624"
+      ],
+      "samples": []
+    },
+    {
+      "word": "커버 세탁 불가",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121630"
+      ],
+      "samples": []
+    },
+    {
+      "word": "뒤꿈치 자극 부족",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121639"
+      ],
+      "samples": []
+    },
+    {
+      "word": "두통 악화",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121676"
+      ],
+      "samples": []
+    },
+    {
+      "word": "제품명·포장 불일치",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121702"
+      ],
+      "samples": []
+    },
+    {
+      "word": "무선 기능 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121714"
+      ],
+      "samples": []
+    },
+    {
+      "word": "벨크로 사용 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121722"
+      ],
+      "samples": []
+    },
+    {
+      "word": "타채널 가격 차이",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121759"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 효과 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121762"
+      ],
+      "samples": []
+    },
+    {
+      "word": "v2 안내 부족",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121619"
+      ],
+      "samples": []
+    },
+    {
+      "word": "먼지/사용감 불량",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121769"
+      ],
+      "samples": []
+    },
+    {
+      "word": "냉감 효과 없음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121776"
+      ],
+      "samples": []
+    },
+    {
+      "word": "쿠션감 부족",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121783"
+      ],
+      "samples": []
+    },
+    {
+      "word": "저온화상 위험",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121799"
+      ],
+      "samples": []
+    },
+    {
+      "word": "냄새",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121810"
+      ],
+      "samples": []
+    },
+    {
+      "word": "착용 위치 잡기 어려움",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121862"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사이즈 작음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121875"
+      ],
+      "samples": []
+    },
+    {
+      "word": "자세 밀림(고정력 부족)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121880"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지볼 크기 작음",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121880"
+      ],
+      "samples": []
+    },
+    {
+      "word": "가성비 불만",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121900"
+      ],
+      "samples": []
+    },
+    {
+      "word": "밴드 길이 짧음",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121924"
+      ],
+      "samples": []
+    },
+    {
+      "word": "광고 대비 효과 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121930"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사이즈 불편(베고자기)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121938"
+      ],
+      "samples": []
+    },
+    {
+      "word": "온열 기능 미흡",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121951"
+      ],
+      "samples": []
+    },
+    {
+      "word": "세탁 가능 커버 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "121953"
+      ],
+      "samples": []
+    },
+    {
+      "word": "제품 사이즈 큼",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "121982"
+      ],
+      "samples": []
+    },
+    {
+      "word": "주물주물 기능 없음",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122011"
+      ],
+      "samples": []
+    },
+    {
+      "word": "허리 부위 효과 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122039"
+      ],
+      "samples": []
+    },
+    {
+      "word": "자동모드 온열 온도 조절 불가",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122062"
+      ],
+      "samples": []
+    },
+    {
+      "word": "목 접촉부 돌출 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122067"
+      ],
+      "samples": []
+    },
+    {
+      "word": "냉감 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122089"
+      ],
+      "samples": []
+    },
+    {
+      "word": "에어 모드 압력 과다로 목 통증",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122131"
+      ],
+      "samples": []
+    },
+    {
+      "word": "효과 미미(사용 중단)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122095"
+      ],
+      "samples": []
+    },
+    {
+      "word": "배송 사고",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122122"
+      ],
+      "samples": []
+    },
+    {
+      "word": "장시간 사용시 멀미",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122127"
+      ],
+      "samples": []
+    },
+    {
+      "word": "삐걱거리는 작동 소음(불량 의심)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122151"
+      ],
+      "samples": []
+    },
+    {
+      "word": "과장 광고",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122153"
+      ],
+      "samples": []
+    },
+    {
+      "word": "제품 불량(2일만에 고장)",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122168"
+      ],
+      "samples": []
+    },
+    {
+      "word": "두드림 기능 소음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122179"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 기능 아쉬움",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122182"
+      ],
+      "samples": []
+    },
+    {
+      "word": "진동·에어 강도",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122184"
+      ],
+      "samples": []
+    },
+    {
+      "word": "베개 소음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122189"
+      ],
+      "samples": []
+    },
+    {
+      "word": "스트랩 고리 길이",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122196"
+      ],
+      "samples": []
+    },
+    {
+      "word": "연장끈 별도구매",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122205"
+      ],
+      "samples": []
+    },
+    {
+      "word": "제품 크기 작음",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122209"
+      ],
+      "samples": []
+    },
+    {
+      "word": "안마 기능 약함",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122209"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 후 베고 자기 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122217"
+      ],
+      "samples": []
+    },
+    {
+      "word": "보관파우치 미포함",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122234"
+      ],
+      "samples": []
+    },
+    {
+      "word": "크림 기본구성 필요",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "122234"
+      ],
+      "samples": []
+    },
+    {
+      "word": "전원스위치 위치 불편",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122237"
+      ],
+      "samples": []
+    },
+    {
+      "word": "커버 분리 불가",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122237"
+      ],
+      "samples": []
+    },
+    {
+      "word": "중복 배송",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122241"
+      ],
+      "samples": []
+    },
+    {
+      "word": "사용 후 통증 발생",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122247"
+      ],
+      "samples": []
+    },
+    {
+      "word": "마사지 압박감 부족",
+      "type": "complaint",
+      "count": 1,
+      "review_ids": [
+        "122259"
+      ],
+      "samples": []
+    }
+  ],
+  "analyzed_total": 226,
+  "batches": {
+    "total": 5,
+    "ok": 5
+  }
+}
