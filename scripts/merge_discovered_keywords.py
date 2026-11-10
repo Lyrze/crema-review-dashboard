@@ -56,20 +56,47 @@ def merge_month(brand: str, month: str, max_samples: int = 50) -> bool:
     kdata["by_intent"].setdefault("improvement", [])
     kdata["by_intent"].setdefault("praise", [])
 
-    # 이미 채택된 word는 중복 추가 방지
+    # 이미 있는 word: 같은 유형이면 그 키워드에 리뷰를 합친다(consolidate_candidates.py 가 기존 이름을
+    #   재사용하게 하므로). 예전엔 이름이 겹치면 후보를 통째로 건너뛰어 그 리뷰들이 사라졌다(2026-11 수정).
     existing_words = {
         (k.get("word") or "") for grp in ("complaint", "improvement", "praise")
         for k in kdata["by_intent"].get(grp, [])
     }
+    by_word = {grp: {(k.get("word") or ""): k for k in kdata["by_intent"].get(grp, [])}
+               for grp in ("complaint", "improvement", "praise")}
 
     added = {"complaint": 0, "improvement": 0, "praise": 0}
+    absorbed = {"complaint": 0, "improvement": 0, "praise": 0}
     for c in candidates:
         word = (c.get("word") or "").strip()
         ctype = c.get("type") if c.get("type") in ("complaint", "improvement", "praise") else "complaint"
-        if not word or word in existing_words:
-            continue
         ids = [str(rid) for rid in (c.get("review_ids") or []) if str(rid) in reviews]
-        if not ids:
+        if not word or not ids:
+            continue
+        if word in by_word[ctype]:
+            k = by_word[ctype][word]
+            have = [str(x) for x in (k.get("all_review_ids") or k.get("reviews") or [])]
+            new = [r for r in ids if r not in have]
+            if not new:
+                continue
+            k["all_review_ids"] = have + new
+            k["reviews"] = list(dict.fromkeys([str(x) for x in (k.get("reviews") or [])] + new))
+            k["count"] = len(k["all_review_ids"])
+            bp = {b.get("product"): b.get("count", 0) for b in (k.get("by_product") or [])}
+            for rid in new:
+                prod = (reviews.get(rid) or {}).get("product") or "(상품 미상)"
+                bp[prod] = bp.get(prod, 0) + 1
+            k["by_product"] = [{"product": p, "count": n} for p, n in sorted(bp.items(), key=lambda x: -x[1])]
+            samp = k.get("review_samples") or []
+            for rid in new[:max(0, max_samples - len(samp))]:
+                r = reviews.get(rid) or {}
+                samp.append({"review_id": rid, "rating": r.get("rating"), "date": r.get("date"),
+                             "text": r.get("text") or "", "product": r.get("product") or "",
+                             "is_set": bool(r.get("is_set"))})
+            k["review_samples"] = samp
+            absorbed[ctype] += 1
+            continue
+        if word in existing_words:      # 다른 유형에 같은 이름 — 섞지 않음
             continue
 
         by_product_cnt = {}
@@ -104,9 +131,10 @@ def merge_month(brand: str, month: str, max_samples: int = 50) -> bool:
         }
         kdata["by_intent"][ctype].append(entry)
         existing_words.add(word)
+        by_word[ctype][word] = entry
         added[ctype] += 1
 
-    if added["complaint"] == 0 and added["improvement"] == 0 and added["praise"] == 0:
+    if not any(added.values()) and not any(absorbed.values()):
         eprint(f"  [{month}] 신규 채택 0개(이미 반영됐거나 대상 없음)")
         return False
 
@@ -114,7 +142,8 @@ def merge_month(brand: str, month: str, max_samples: int = 50) -> bool:
     if not bak.is_file():
         shutil.copy2(kpath, bak)
     kpath.write_text(json.dumps(kdata, ensure_ascii=False, indent=2), encoding="utf-8")
-    eprint(f"  [{month}] 채택 완료 — complaint +{added['complaint']}개, improvement +{added['improvement']}개, praise +{added['praise']}개")
+    eprint(f"  [{month}] 채택 완료 — complaint +{added['complaint']}개, improvement +{added['improvement']}개, praise +{added['praise']}개"
+           f" · 기존 키워드에 합침 complaint {absorbed['complaint']} / improvement {absorbed['improvement']} / praise {absorbed['praise']}")
     return True
 
 

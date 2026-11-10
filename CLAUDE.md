@@ -523,6 +523,29 @@ python scripts/auto_reverify_loop.py --brand 슬룸 --months 2026-04,2026-05,202
 
 ---
 
+### 🟠 HIGH: 신규 키워드 후보는 통합 + 기존 이름 재사용 (2026-11-10)
+
+**발생**: AI 발굴 후보(`discover_keywords.py`/`discover_praise_keywords.py`)는 ① 같은 주제가 표현만
+다르게 쪼개지고(1건짜리 대부분 — 2026-10 불만 신규 64개 중 51개) ② 매달 이름을 새로 지어, 같은 주제가
+월마다 다른 키워드가 됐다(2026-10 칭찬 신규 25개 중 9월과 같은 이름 4개, 불만 64개 중 2개 → 전월 비교
+"NEW" 오표시). 기존 `consolidate_praise_candidates.py` 는 칭찬만, 그리고 기존 이름과 무관하게 새 이름을
+지었다. 또 `merge_discovered_keywords.py` 는 후보 이름이 기존 키워드와 같으면 **후보를 통째로 건너뛰어**
+그 리뷰들이 사라졌다.
+
+**규칙**:
+- `[4.3/5]` 는 `consolidate_candidates.py`(불만·개선·칭찬 3유형, 유형별 AI 1회)를 쓴다. 비슷한 후보를
+  묶고, 주제가 **이번 달 + 직전 2개월**의 같은 유형 키워드와 의미가 같으면 그 이름을 글자 그대로 재사용한다
+  (더 넓은 묶음 이름에는 흡수하지 않음 — 예: '가성비'를 '구매 만족 요인(…)'에 넣지 않음).
+- 후보 파일 원본은 `*.orig.json` 으로 1회 보관되고 재실행 시 항상 원본에서 다시 통합한다.
+- `merge_discovered_keywords.py` 는 같은 유형에 같은 이름이 있으면 **그 키워드에 리뷰를 합친다**
+  (all_review_ids/count/by_product/review_samples 갱신).
+- **과거 월을 다시 통합할 땐 반드시 앞 달부터** 한다(참조가 직전 2개월 keywords.json 이라, 앞 달
+  키워드를 지운 채 뒷 달을 돌리면 앞 달 이름을 못 씀). 재적용 절차: 해당 월 keywords.json 에서
+  `source=="discovered"` 항목 제거 → `consolidate_candidates.py` → `merge_discovered_keywords.py` → validate.
+- 결과(2026-09·10 재적용): 10월 불만 80→49개(1건짜리 51→23), 9월과 같은 이름 칭찬 4→19개·불만 2→26개.
+
+---
+
 ### 🟠 HIGH: summary.json 전월 KPI(mom_*)는 전월 summary.json 기준 (2026-10-21)
 
 **발생**: `process_data.py` `calc_kpis()` 가 `mom_review_change` / `mom_review_change_pct` /

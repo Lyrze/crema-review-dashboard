@@ -116,10 +116,11 @@ echo  [4.2/5] 신규 칭찬 키워드 후보 발굴 중 - 긍정 미포착 리�
 python scripts\quota_retry.py -- python scripts\discover_praise_keywords.py --brand "!BRAND!" --month "!MONTH!"
 if errorlevel 1 ( echo. & echo  [ERROR] 칭찬 키워드 후보 발굴 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
 
-:: [4.3/5] 칭찬 후보 통합 (AI 클러스터링 특성상 같은 주제가 여러 후보로 쪼개짐 → 유사 항목 병합)
+:: [4.3/5] 후보 통합 (불만·개선·칭찬) - 유사 항목 병합 + 기존/전월 키워드 이름 재사용 (2026-11)
+::   AI 발굴 후보는 같은 주제가 쪼개지고 매달 이름이 달라져 전월 비교가 깨짐 -> 기존 이름으로 흡수
 echo.
-echo  [4.3/5] 칭찬 후보 통합 중 - 유사 항목 병합...
-python scripts\quota_retry.py -- python scripts\consolidate_praise_candidates.py --brand "!BRAND!" --month "!MONTH!"
+echo  [4.3/5] 후보 통합 중 - 유사 항목 병합 + 기존 키워드 이름 재사용...
+python scripts\quota_retry.py -- python scripts\consolidate_candidates.py --brand "!BRAND!" --month "!MONTH!"
 if errorlevel 1 ( echo. & echo  [ERROR] 칭찬 후보 통합 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
 
 :: [4.4/5] 신규 키워드 후보 일괄 채택 (불만/개선/칭찬 전부 keywords.json에 반영)
