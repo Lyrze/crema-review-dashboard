@@ -4419,14 +4419,16 @@ function imBuildSummaryCard(p){
 // ── Taxonomy 매칭 카드 (이 상품의 리뷰가 각 Topic에 얼마나 매칭됐는지) ──
 function imBuildTaxonomyCard(p){
   if(!p || typeof TAXONOMIES==='undefined' || TAXONOMIES.length===0) return null;
-  // 이 상품의 리뷰만 추출 (top + bottom_reviews)
+  // 이 상품의 전체 리뷰 — 클릭 시 뜨는 모달(imOpenTopicReviews)과 같은 소스를 쓴다.
+  //   (2026-11-11: 예전엔 top/bottom_reviews 샘플 10건만으로 세서 카드 "4건 40%"·모달 "10건"처럼
+  //    숫자와 비율이 모달과 어긋났음. 전체 리뷰가 없을 때만 샘플로 폴백)
   var prodReviews=[];
-  (p.top_reviews||[]).forEach(function(r){
-    prodReviews.push({review_id:r.review_id, rating:r.rating, date:r.date, text:r.text, product:p.name});
-  });
-  (p.bottom_reviews||[]).forEach(function(r){
-    prodReviews.push({review_id:r.review_id, rating:r.rating, date:r.date, text:r.text, product:p.name});
-  });
+  try{ prodReviews=txGetAllReviews().filter(function(r){ return inProdFilter(r, p.name); }); }catch(e){ prodReviews=[]; }
+  if(prodReviews.length===0){
+    (p.top_reviews||[]).concat(p.bottom_reviews||[]).forEach(function(r){
+      prodReviews.push({review_id:r.review_id, rating:r.rating, date:r.date, text:r.text, product:p.name});
+    });
+  }
   if(prodReviews.length===0) return null;
 
   // 시스템 토픽 (Saved topics) 제외, 즐겨찾기 우선
