@@ -3,309 +3,164 @@
   "month": "2026-10",
   "generated_at": "",
   "source": "uncaptured_negative_neutral",
-  "uncaptured_total": 226,
+  "uncaptured_total": 144,
   "candidates": [
     {
-      "word": "마사지 효과 부족",
-      "type": "complaint",
-      "count": 11,
-      "review_ids": [
-        "121503",
-        "121392",
-        "121536",
-        "121814",
-        "121839",
-        "121490",
-        "121546",
-        "121468",
-        "121584",
-        "121762",
-        "122095"
-      ],
-      "samples": [],
-      "merged_from": [
-        "안마 기능 품질 미흡",
-        "마사지 효과 미흡",
-        "마사지 효과 기대 이하",
-        "마사지 기능 기대 이하",
-        "진동모드 효과 부족",
-        "마사지 효과 부족",
-        "효과 미미(사용 중단)"
-      ],
-      "existing": true
-    },
-    {
-      "word": "소음/시끄러움",
-      "type": "complaint",
-      "count": 10,
-      "review_ids": [
-        "122072",
-        "122089",
-        "122131",
-        "121678",
-        "121489",
-        "121427",
-        "121543",
-        "122151",
-        "122179",
-        "122189"
-      ],
-      "samples": [],
-      "merged_from": [
-        "소음 큼",
-        "소음이 심함",
-        "삐걱거리는 작동 소음(불량 의심)",
-        "두드림 기능 소음",
-        "베개 소음"
-      ],
-      "existing": true
-    },
-    {
-      "word": "강도 약함(불만)",
-      "type": "complaint",
-      "count": 7,
-      "review_ids": [
-        "121439",
-        "121512",
-        "121501",
-        "121418",
-        "121447",
-        "122209",
-        "122259"
-      ],
-      "samples": [],
-      "merged_from": [
-        "마사지/진동 강도 약함",
-        "안마 기능 약함",
-        "마사지 압박감 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "역효과(사용 후 악화)",
-      "type": "complaint",
-      "count": 4,
-      "review_ids": [
-        "121764",
-        "121761",
-        "121703",
-        "122247"
-      ],
-      "samples": [],
-      "merged_from": [
-        "사용 후 통증 악화",
-        "사용 후 통증 발생"
-      ],
-      "existing": true
-    },
-    {
-      "word": "냉감 부족",
-      "type": "complaint",
-      "count": 4,
-      "review_ids": [
-        "122210",
-        "121411",
-        "121776",
-        "122089"
-      ],
-      "samples": [],
-      "merged_from": [
-        "시원함 부족",
-        "냉감 효과 없음",
-        "냉감 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "제품 크기 작음",
-      "type": "complaint",
-      "count": 4,
-      "review_ids": [
-        "121687",
-        "121589",
-        "121875",
-        "122209"
-      ],
-      "samples": [],
-      "merged_from": [
-        "사이즈/길이 부족",
-        "사이즈 작음",
-        "제품 크기 작음"
-      ],
-      "existing": false
-    },
-    {
-      "word": "과대포장",
-      "type": "complaint",
-      "count": 4,
-      "review_ids": [
-        "121909",
-        "121910",
-        "122025",
-        "122023"
-      ],
-      "samples": [],
-      "merged_from": [
-        "과대포장",
-        "포장 박스 크기 과함"
-      ],
-      "existing": false
-    },
-    {
-      "word": "재질/마감 불량",
+      "word": "조작법 어려움",
       "type": "complaint",
       "count": 3,
       "review_ids": [
-        "121418",
-        "121474",
-        "121769"
+        "ss_5077516399",
+        "ss_5090734136",
+        "122053"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 4,
+          "text": "아직은 조작과 사용이익숙치않아서 목을 잘맞춰 사용하는건지 잘모르겠지만ㅎㅎ 하고나면 목마사지 느낌 여운이 강하게있어요"
+        },
+        {
+          "rating": 5,
+          "text": "배송빠르게 잘받았습니다\n지금 사용중인데 기계치라 뭐가뭔지 잘모르겠네요 상용해보고 한달후기 쓸게요"
+        },
+        {
+          "rating": 5,
+          "text": "잘 써볼게요 익숙하진않아서 아직 적응은 잘안돼요ㅠ"
+        }
+      ],
       "merged_from": [
-        "에어백 품질 부실",
-        "실밥 뜯김(품질불량)",
-        "먼지/사용감 불량"
+        "조작법 어려움",
+        "사용법 적응 어려움"
+      ],
+      "existing": false
+    },
+    {
+      "word": "효과 미흡",
+      "type": "complaint",
+      "count": 3,
+      "review_ids": [
+        "122099",
+        "122256",
+        "ss_5077616212"
+      ],
+      "samples": [
+        {
+          "rating": 3,
+          "text": "다이나믹한 효과는 모르겠음 목이 스트레칭이 되는거같긴 함"
+        },
+        {
+          "rating": 3,
+          "text": "너무 기대를 많이 했나봐요 나쁘진 않습니다"
+        },
+        {
+          "rating": 4,
+          "text": "마사지 효과는 크게 없는 것 같지만 거북목으로 불편한 분들은 베개 대용으로 쓰면 좋을 것 같아요. 머리를 고정해 주니 좋아요."
+        }
+      ],
+      "merged_from": [
+        "다이나믹한 효과 부족",
+        "기대보다 효과 약함",
+        "마사지 효과 미미"
       ],
       "existing": true
     },
     {
-      "word": "사용 시 통증",
+      "word": "체질/증상에 안 맞음",
       "type": "complaint",
       "count": 2,
       "review_ids": [
-        "121440",
-        "121391"
+        "121907",
+        "121931"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 3,
+          "text": "배송은빠르는데 저랑 안맞아요"
+        },
+        {
+          "rating": 4,
+          "text": "배송은빠른데 저랑안맞아요"
+        }
+      ],
       "merged_from": [
-        "사용 중 통증 유발"
+        "제품이 체질/증상에 안 맞음"
       ],
-      "existing": true
+      "existing": false
     },
     {
-      "word": "사은품 미지급/안내 불투명",
+      "word": "높이 불편",
       "type": "complaint",
       "count": 2,
       "review_ids": [
-        "121754",
-        "121581"
+        "ss_5081388426",
+        "ss_5075596826"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "좀 허리가 높은거 같은데 일단 써보도록할게요!!!"
+        },
+        {
+          "rating": 3,
+          "text": "생각보다 높게 느껴져 좀 불편한데 좀 더 사용해 보면 달라 질지도..."
+        }
+      ],
       "merged_from": [
-        "사은품 누락"
+        "허리 받침 높이 높음"
       ],
       "existing": true
     },
     {
       "word": "배송 지연",
       "type": "complaint",
-      "count": 2,
+      "count": 1,
       "review_ids": [
-        "122193",
-        "121925"
+        "ss_5095274898"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "배송은좀늦었지만\n계속쓰다보면 효과가좋겠죠?"
+        }
+      ],
       "merged_from": [
         "배송 지연"
       ],
       "existing": false
     },
     {
-      "word": "버튼 조작 불편",
+      "word": "효과 지속력 부족",
       "type": "complaint",
-      "count": 2,
+      "count": 1,
       "review_ids": [
-        "121458",
-        "122237"
+        "122180"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 4,
+          "text": "사용할때는 편안하고 좀 있으면 다시 돌아가는데 계속 사용하면 효과가 있을듯합니다."
+        }
+      ],
       "merged_from": [
-        "버튼 위치 불편",
-        "전원스위치 위치 불편"
-      ],
-      "existing": true
-    },
-    {
-      "word": "고정력 부족(흔들림/밀림)",
-      "type": "complaint",
-      "count": 2,
-      "review_ids": [
-        "121490",
-        "121880"
-      ],
-      "samples": [],
-      "merged_from": [
-        "받침대 흔들림",
-        "자세 밀림(고정력 부족)"
+        "효과 지속력 부족(사용 중단 시 원상복귀)"
       ],
       "existing": false
     },
     {
-      "word": "멀미 유발",
-      "type": "complaint",
-      "count": 2,
-      "review_ids": [
-        "121517",
-        "122127"
-      ],
-      "samples": [],
-      "merged_from": [
-        "진동으로 멀미 유발",
-        "장시간 사용시 멀미"
-      ],
-      "existing": true
-    },
-    {
-      "word": "필로우 사용 시 불편함",
-      "type": "complaint",
-      "count": 2,
-      "review_ids": [
-        "121938",
-        "122217"
-      ],
-      "samples": [],
-      "merged_from": [
-        "사이즈 불편(베고자기)",
-        "마사지 후 베고 자기 불편"
-      ],
-      "existing": true
-    },
-    {
-      "word": "가격 부담",
+      "word": "쿠션 딱딱함",
       "type": "complaint",
       "count": 1,
       "review_ids": [
-        "121365"
+        "ss_5085705056"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 4,
+          "text": "온열효과가 좋앟습니다..베게로 쓰기에는 좀 딱딱합니다"
+        }
+      ],
       "merged_from": [
-        "가격 부담"
-      ],
-      "existing": true
-    },
-    {
-      "word": "외관이 옷 입으면 티남",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121517"
-      ],
-      "samples": [],
-      "merged_from": [
-        "외관이 옷 입으면 티남"
-      ],
-      "existing": false
-    },
-    {
-      "word": "자동 꺼짐(타이머) 미작동",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121548"
-      ],
-      "samples": [],
-      "merged_from": [
-        "전원 자동 꺼짐 오류"
+        "베개로 쓰기엔 딱딱함"
       ],
       "existing": true
     },
@@ -314,497 +169,16 @@
       "type": "complaint",
       "count": 1,
       "review_ids": [
-        "121536"
+        "ss_5083852562"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 1,
+          "text": "반품귀차너서 그냥 받아서 안쓰고있네요 불편합니다"
+        }
+      ],
       "merged_from": [
-        "반품 조건 까다로움"
-      ],
-      "existing": true
-    },
-    {
-      "word": "사이즈/핏 불편",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121400"
-      ],
-      "samples": [],
-      "merged_from": [
-        "착용감 불편"
-      ],
-      "existing": true
-    },
-    {
-      "word": "배터리 지속시간",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121624"
-      ],
-      "samples": [],
-      "merged_from": [
-        "사용시간 짧음"
-      ],
-      "existing": true
-    },
-    {
-      "word": "세탁 불가",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121630"
-      ],
-      "samples": [],
-      "merged_from": [
-        "커버 세탁 불가"
-      ],
-      "existing": true
-    },
-    {
-      "word": "진동 두통",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121676"
-      ],
-      "samples": [],
-      "merged_from": [
-        "두통 악화"
-      ],
-      "existing": true
-    },
-    {
-      "word": "설명서와 다른 상품",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121702"
-      ],
-      "samples": [],
-      "merged_from": [
-        "제품명·포장 불일치"
-      ],
-      "existing": true
-    },
-    {
-      "word": "벨크로/고정 불량",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121722"
-      ],
-      "samples": [],
-      "merged_from": [
-        "벨크로 사용 불편"
-      ],
-      "existing": true
-    },
-    {
-      "word": "프로모션/가격 불공정",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121759"
-      ],
-      "samples": [],
-      "merged_from": [
-        "타채널 가격 차이"
-      ],
-      "existing": true
-    },
-    {
-      "word": "가격 대비 효과",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121900"
-      ],
-      "samples": [],
-      "merged_from": [
-        "가성비 불만"
-      ],
-      "existing": true
-    },
-    {
-      "word": "광고 대비 실제 효과",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121930"
-      ],
-      "samples": [],
-      "merged_from": [
-        "광고 대비 효과 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "저온화상 위험",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121799"
-      ],
-      "samples": [],
-      "merged_from": [
-        "저온화상 위험"
-      ],
-      "existing": false
-    },
-    {
-      "word": "냄새",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121810"
-      ],
-      "samples": [],
-      "merged_from": [
-        "냄새"
-      ],
-      "existing": true
-    },
-    {
-      "word": "제품 사이즈 큼",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121982"
-      ],
-      "samples": [],
-      "merged_from": [
-        "제품 사이즈 큼"
-      ],
-      "existing": false
-    },
-    {
-      "word": "허리 부위 효과 부족",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122039"
-      ],
-      "samples": [],
-      "merged_from": [
-        "허리 부위 효과 부족"
-      ],
-      "existing": false
-    },
-    {
-      "word": "목 접촉부 돌출 불편",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122067"
-      ],
-      "samples": [],
-      "merged_from": [
-        "목 접촉부 돌출 불편"
-      ],
-      "existing": false
-    },
-    {
-      "word": "공기압 세기",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122131"
-      ],
-      "samples": [],
-      "merged_from": [
-        "에어 모드 압력 과다로 목 통증"
-      ],
-      "existing": true
-    },
-    {
-      "word": "배송 사고",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122122"
-      ],
-      "samples": [],
-      "merged_from": [
-        "배송 사고"
-      ],
-      "existing": false
-    },
-    {
-      "word": "과장광고",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122153"
-      ],
-      "samples": [],
-      "merged_from": [
-        "과장 광고"
-      ],
-      "existing": true
-    },
-    {
-      "word": "조기 고장",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122168"
-      ],
-      "samples": [],
-      "merged_from": [
-        "제품 불량(2일만에 고장)"
-      ],
-      "existing": true
-    },
-    {
-      "word": "커버 분리 불가",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122237"
-      ],
-      "samples": [],
-      "merged_from": [
-        "커버 분리 불가"
-      ],
-      "existing": false
-    },
-    {
-      "word": "중복 배송",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "122241"
-      ],
-      "samples": [],
-      "merged_from": [
-        "중복 배송"
-      ],
-      "existing": false
-    },
-    {
-      "word": "온열/시원함 효과 부족",
-      "type": "complaint",
-      "count": 1,
-      "review_ids": [
-        "121951"
-      ],
-      "samples": [],
-      "merged_from": [
-        "온열 기능 미흡"
-      ],
-      "existing": true
-    },
-    {
-      "word": "강도/세기 조절",
-      "type": "improvement",
-      "count": 8,
-      "review_ids": [
-        "121886",
-        "121962",
-        "121923",
-        "121997",
-        "121963",
-        "121992",
-        "121422",
-        "122184"
-      ],
-      "samples": [],
-      "merged_from": [
-        "마사지 강도 약함",
-        "안마 강도 강화 요청",
-        "진동·에어 강도"
-      ],
-      "existing": true
-    },
-    {
-      "word": "리모컨 추가 요청",
-      "type": "improvement",
-      "count": 7,
-      "review_ids": [
-        "121578",
-        "121575",
-        "121677",
-        "121577",
-        "121827",
-        "121829",
-        "121814"
-      ],
-      "samples": [],
-      "merged_from": [
-        "리모컨 부재",
-        "리모컨 없음/일체형 요청"
-      ],
-      "existing": true
-    },
-    {
-      "word": "밴드/줄 길이 부족",
-      "type": "improvement",
-      "count": 4,
-      "review_ids": [
-        "122144",
-        "122174",
-        "121924",
-        "122196"
-      ],
-      "samples": [],
-      "merged_from": [
-        "벨크로/벨트 길이 부족",
-        "밴드 길이 짧음",
-        "스트랩 고리 길이"
-      ],
-      "existing": true
-    },
-    {
-      "word": "무선 충전 지원",
-      "type": "improvement",
-      "count": 3,
-      "review_ids": [
-        "121516",
-        "121455",
-        "121714"
-      ],
-      "samples": [],
-      "merged_from": [
-        "충전식 미지원(유선 전원)",
-        "무선 기능 요청"
-      ],
-      "existing": true
-    },
-    {
-      "word": "소음 개선",
-      "type": "improvement",
-      "count": 2,
-      "review_ids": [
-        "121473",
-        "121463"
-      ],
-      "samples": [],
-      "merged_from": [
-        "소음/방음 개선 요청"
-      ],
-      "existing": true
-    },
-    {
-      "word": "사용 자세/방향 제한",
-      "type": "improvement",
-      "count": 2,
-      "review_ids": [
-        "121368",
-        "121453"
-      ],
-      "samples": [],
-      "merged_from": [
-        "누워서 편하게 사용 불가",
-        "가로 방향 마사지 미지원"
-      ],
-      "existing": false
-    },
-    {
-      "word": "커버/세탁 개선",
-      "type": "improvement",
-      "count": 2,
-      "review_ids": [
-        "121455",
-        "121953"
-      ],
-      "samples": [],
-      "merged_from": [
-        "커버 분리세척 불가",
-        "세탁 가능 커버 요청"
-      ],
-      "existing": true
-    },
-    {
-      "word": "기능 추가 요청",
-      "type": "improvement",
-      "count": 2,
-      "review_ids": [
-        "121575",
-        "122182"
-      ],
-      "samples": [],
-      "merged_from": [
-        "마사지 모드 다양성 부족",
-        "마사지 기능 아쉬움"
-      ],
-      "existing": true
-    },
-    {
-      "word": "무선/충전 개선",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121511"
-      ],
-      "samples": [],
-      "merged_from": [
-        "배터리 지속시간 개선 요청"
-      ],
-      "existing": true
-    },
-    {
-      "word": "효과/성능 강화 요청",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121617"
-      ],
-      "samples": [],
-      "merged_from": [
-        "스트레칭 효과 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "지압 기능 개선",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121639"
-      ],
-      "samples": [],
-      "merged_from": [
-        "뒤꿈치 자극 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "신제품(v2) 안내 부족",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121619"
-      ],
-      "samples": [],
-      "merged_from": [
-        "v2 안내 부족"
-      ],
-      "existing": false
-    },
-    {
-      "word": "쿠션/마사지감 개선 요청",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121783"
-      ],
-      "samples": [],
-      "merged_from": [
-        "쿠션감 부족"
-      ],
-      "existing": true
-    },
-    {
-      "word": "고정/부착 개선 요청",
-      "type": "improvement",
-      "count": 1,
-      "review_ids": [
-        "121862"
-      ],
-      "samples": [],
-      "merged_from": [
-        "착용 위치 잡기 어려움"
+        "반품 절차 불편"
       ],
       "existing": true
     },
@@ -813,84 +187,150 @@
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "121880"
+        "121696"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 3,
+          "text": "평소 목이랑 어깨가 너무 아파 구매했어요\n올라오는 높이가 좀 높나 싶은데\n따뜻하게 온열 기능 괜찮구요\n더 사용해봐야 알것 같아요"
+        }
+      ],
       "merged_from": [
-        "마사지볼 크기 작음"
+        "목받침 높이"
       ],
       "existing": true
     },
     {
-      "word": "주무름/두드림 기능 추가요청",
+      "word": "강도/세기 조절",
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "122011"
+        "ss_5086296157"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 4,
+          "text": "목 에어백 기능이 좋네요. 진동 마사지는 조금 약한것 같네요."
+        }
+      ],
       "merged_from": [
-        "주물주물 기능 없음"
+        "진동 마사지 강도 약함"
       ],
       "existing": true
     },
     {
-      "word": "온열 온도 조절 기능 요청",
+      "word": "크기/높이 조절",
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "122062"
+        "ss_5080986411"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "일단 며칠 써봤는데 더 해봐야 알듯요.\n남편은 팔근육 때문에 같이 사용은 못하네요\n그게 조그 아쉬워요"
+        }
+      ],
       "merged_from": [
-        "자동모드 온열 온도 조절 불가"
+        "큰 체형 사용 불가"
+      ],
+      "existing": true
+    },
+    {
+      "word": "리모컨 추가 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "ss_5078312919"
+      ],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "배송도빠르고 오자마자 한번해보니 괜찮은거같아요 더 해봐야 효과 있는지 알겠지만 ㅎㅎ 아쉬운점은.... 리모콘이없는게 좀아쉬웠네요."
+        }
+      ],
+      "merged_from": [
+        "리모콘 미포함"
+      ],
+      "existing": true
+    },
+    {
+      "word": "가격 인하 요청",
+      "type": "improvement",
+      "count": 1,
+      "review_ids": [
+        "ss_5075840444"
+      ],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "새거됨~ 근데 금액은 좀 줄여지면 더 좋을듯합니다."
+        }
+      ],
+      "merged_from": [
+        "가격 인하 요청"
       ],
       "existing": false
     },
     {
-      "word": "연장끈 별도구매 부담",
+      "word": "밴드/줄 길이 부족",
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "122205"
+        "ss_5074854844"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "쓰기 편하고 맘에 들어요. 그런데 연장하는거 안사면 좀 짧아서 겨우 채워지더라고요. 참고하세요."
+        }
+      ],
       "merged_from": [
-        "연장끈 별도구매"
+        "기본 길이 짧음(연장 필요)"
       ],
-      "existing": false
+      "existing": true
     },
     {
-      "word": "보관파우치 미포함",
+      "word": "강도/세기 조절",
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "122234"
+        "cp_wcccb35105bba3c"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 3,
+          "text": "기능이 단순한것같아요강도 온열등 분리 조절이 안되고,일체형조절인가봐요. 온열로 그냥 누워있고 싶은데ㅜ쿠션감은 좋으나 그냥 마사지 베개라고 보면 되네요.기대이하입니다"
+        }
+      ],
       "merged_from": [
-        "보관파우치 미포함"
+        "강도·온열 개별 조절 불가"
       ],
-      "existing": false
+      "existing": true
     },
     {
-      "word": "크림 기본구성 필요",
+      "word": "기능 추가 요청",
       "type": "improvement",
       "count": 1,
       "review_ids": [
-        "122234"
+        "cp_wdc85b3020a7e71"
       ],
-      "samples": [],
+      "samples": [
+        {
+          "rating": 5,
+          "text": "테니스엘보에 특화되어있는거같음저는 골프엘보로 고생중이어서 이거라도 써보자하여 구매했고 써보니 마사지 온열기능 다 만족하나 ENS인가는 테니스엘보쪽으로만 쏘니 아쉬움"
+        }
+      ],
       "merged_from": [
-        "크림 기본구성 필요"
+        "테니스엘보 외 부위 미지원"
       ],
-      "existing": false
+      "existing": true
     }
   ],
-  "analyzed_total": 226,
+  "analyzed_total": 144,
   "batches": {
-    "total": 5,
-    "ok": 5
+    "total": 3,
+    "ok": 3
   },
-  "consolidated_from": 93
+  "consolidated_from": 19
 }

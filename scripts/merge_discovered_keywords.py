@@ -67,9 +67,12 @@ def merge_month(brand: str, month: str, max_samples: int = 50) -> bool:
 
     added = {"complaint": 0, "improvement": 0, "praise": 0}
     absorbed = {"complaint": 0, "improvement": 0, "praise": 0}
+    ap = ROOT / "scripts" / "keyword_aliases.json"
+    aliases = json.loads(ap.read_text(encoding="utf-8")) if ap.is_file() else {}
     for c in candidates:
         word = (c.get("word") or "").strip()
         ctype = c.get("type") if c.get("type") in ("complaint", "improvement", "praise") else "complaint"
+        word = (aliases.get(ctype) or {}).get(word, word)   # 별칭 → 남길 이름(과거 월 중복 이름 재사용 방지)
         ids = [str(rid) for rid in (c.get("review_ids") or []) if str(rid) in reviews]
         if not word or not ids:
             continue

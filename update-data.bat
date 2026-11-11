@@ -128,6 +128,13 @@ echo.
 echo  [4.4/5] 신규 키워드 후보 일괄 채택 중...
 python scripts\merge_discovered_keywords.py --brand "!BRAND!" --months "!MONTH!"
 
+:: [4.45/5] 키워드 미포착 본문 리뷰 -> 기존 키워드로 AI 분류 (2026-11)
+::   본문 리뷰의 상당수가 어느 키워드에도 안 들어가던 문제(2026-10: 433건). 새 키워드는 만들지 않음
+echo.
+echo  [4.45/5] 키워드 미포착 리뷰 분류 중 - 기존 키워드로만 배정...
+python scripts\quota_retry.py -- python scripts\classify_uncovered_reviews.py --brand "!BRAND!" --month "!MONTH!"
+if errorlevel 1 ( echo. & echo  [ERROR] 미포착 리뷰 분류 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
+
 :: [4.5/5] 전월 KPI 재연결 (summary MoM + 상품 prev_*)
 ::   process_data 는 원본 prev CSV(정리·채널 병합 전) 기준으로 mom_* 를 계산해 틀린 값을 남긴다.
 ::   전월 summary.json / products.json 기준으로 다시 맞춘다(validate_data [5/5] 가 불일치를 FAIL 처리).

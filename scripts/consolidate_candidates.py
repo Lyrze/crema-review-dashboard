@@ -44,9 +44,15 @@ def _prev_months(month, n=2):
     return out
 
 
+def load_aliases():
+    p = ROOT / "scripts" / "keyword_aliases.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+
 def reference_names(brand, month, kind):
-    """같은 유형의 기존 키워드 이름(이번 달 정식 키워드 + 직전 2개월)."""
-    names = []
+    """같은 유형의 기존 키워드 이름(이번 달 정식 키워드 + 직전 2개월). keyword_aliases.json 의 별칭은 제외."""
+    alias = load_aliases().get(kind, {})
+    names = [v for v in alias.values()]
     for mo in [month] + _prev_months(month):
         kp = ROOT / "docs" / "data" / brand / mo / "keywords.json"
         if not kp.is_file():
@@ -56,7 +62,7 @@ def reference_names(brand, month, kind):
             # 이번 달에 이미 채택된 '후보 자신'은 참조에서 뺀다(재실행 시 자기 자신에 끌려가지 않게)
             if not w or (mo == month and k.get("source") == "discovered"):
                 continue
-            if w not in names:
+            if w not in names and w not in alias:
                 names.append(w)
     return names
 
