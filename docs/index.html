@@ -3207,21 +3207,30 @@ function renderChangeTables(){
 // 섹션② 리뷰 지표 — 리뷰 인사이트 (상품 필터 시 그 상품, 아니면 브랜드 전체)
 function openKpiReviewInsight(){
   if(STATE.productFocus){ openInsightModal(STATE.productFocus); return; }
-  var prods=STATE.products||REAL_DATA.products;
-  var rv=[]; var seen={};
-  prods.forEach(function(p){
-    (p.top_reviews||[]).concat(p.bottom_reviews||[]).forEach(function(r){
-      var id=String(r.review_id); if(seen[id]) return; seen[id]=true;
-      rv.push({name:p.name, r:{review_id:id, rating:r.rating, date:r.date, text:r.text}});
+  // 전체 리뷰(reviews.json) 기준 — 예전엔 상품별 대표/하위 샘플만 모아 '브랜드 전체'라면서
+  //   일부만 보였음(2026-11-11). reviews.json 이 없을 때만 샘플로 폴백.
+  var rv=[]; var seen={}, usingFull=false;
+  if(STATE.reviewsById){
+    Object.keys(STATE.reviewsById).forEach(function(id){
+      var r=STATE.reviewsById[id]||{};
+      rv.push({name:r.product||'', r:{review_id:String(id), rating:r.rating, date:r.date, text:r.text}});
     });
-  });
+    usingFull=true;
+  } else {
+    (STATE.products||REAL_DATA.products).forEach(function(p){
+      (p.top_reviews||[]).concat(p.bottom_reviews||[]).forEach(function(r){
+        var id=String(r.review_id); if(seen[id]) return; seen[id]=true;
+        rv.push({name:p.name, r:{review_id:id, rating:r.rating, date:r.date, text:r.text}});
+      });
+    });
+  }
   rv.sort(function(a,b){ return b.r.rating-a.r.rating; });
   var k=(STATE.summary||REAL_DATA.summary).kpis;
   var liveK=liveOverallStats();
   if(liveK){ k=cloneShallow(k); k.positive_rate=liveK.positive_rate; k.negative_rate=liveK.negative_rate; }
   scOpenInsight({
     title:'📄 '+(STATE.brand||'슬룸')+' '+STATE.month+' 리뷰 인사이트',
-    subtitle:'총 '+fmt(k.total_reviews)+'건 · ★'+(k.avg_rating||0).toFixed(2)+' · 긍정 '+(k.positive_rate||0).toFixed(1)+'% / 부정 '+(k.negative_rate||0).toFixed(2)+'% · 대표/하위 '+rv.length+'건',
+    subtitle:'총 '+fmt(k.total_reviews)+'건 · ★'+(k.avg_rating||0).toFixed(2)+' · 긍정 '+(k.positive_rate||0).toFixed(1)+'% / 부정 '+(k.negative_rate||0).toFixed(2)+'%'+(usingFull?' · 전체 '+fmt(rv.length)+'건':' · 대표/하위 '+rv.length+'건'),
     reviews:rv, highlight:[],
     aiLabel:(STATE.brand||'슬룸')+' '+STATE.month+' 전체 리뷰'
   });
