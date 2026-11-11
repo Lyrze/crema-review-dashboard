@@ -2588,7 +2588,7 @@ function populateMonths(){
 
 async function loadData(brand,month){
   var base='data/'+encodeURIComponent(brand)+'/'+month;
-  var res=await Promise.allSettled([fetchJSON(base+'/summary.json'),fetchJSON(base+'/products.json'),fetchJSON(base+'/keywords.json'),fetchJSON(base+'/reviews.json'),fetchJSON(base+'/pvoc_intent.json'),fetchJSON(base+'/keyword_candidates.json'),fetchJSON(base+'/tx_suggestions.json')]);
+  var res=await Promise.allSettled([fetchJSON(base+'/summary.json'),fetchJSON(base+'/products.json'),fetchJSON(base+'/keywords.json'),fetchJSON(base+'/reviews.json'),fetchJSON(base+'/pvoc_intent.json'),fetchJSON(base+'/keyword_candidates.json'),fetchJSON(base+'/tx_suggestions.json'),fetchJSON(base+'/topic_assign.json')]);
   // reviews(4)·pvoc_intent(5)·keyword_candidates(6)는 선택 — 실패해도 배너 안 띄움
   var anyFailed=res.slice(0,3).some(function(r){return r.status==='rejected';});
   STATE.summary  = res[0].status==='fulfilled' ? res[0].value : REAL_DATA.summary;
@@ -2602,6 +2602,8 @@ async function loadData(brand,month){
   STATE.keywordCandidates = (res[5] && res[5].status==='fulfilled' && res[5].value && Array.isArray(res[5].value.candidates)) ? res[5].value : null;
   // 파이프라인 Taxonomy 분류 제안(검토형) — [3.9/4] classify_unclassified.py 산출물
   STATE.txSuggestions = (res[6] && res[6].status==='fulfilled' && res[6].value && Array.isArray(res[6].value.suggestions)) ? res[6].value : null;
+  // ⑦구매경험·⑧제품경험 AI 토픽 분류(선택) — classify_topics.py 산출물. 단어 매칭 결과에 합쳐 표시
+  STATE.topicAssign = (res[7] && res[7].status==='fulfilled' && res[7].value && (res[7].value.pvoc||res[7].value.product)) ? res[7].value : null;
   STATE.brand=brand; STATE.month=month;
   // 상품 필터가 현재 월/브랜드에 없는 상품이면 해제 (칩만 남고 데이터는 브랜드로 폴백되는 불일치 방지)
   if(STATE.productFocus && !(STATE.products||[]).some(function(p){return p.name===STATE.productFocus;})){
@@ -6965,6 +6967,38 @@ function syncSentToggle(){
   var chip=$('chip-sent-val'); if(chip) chip.textContent=(SENT_MODE==='sentiment'?'감성기준':'별점기준');
 }
 
+// ⑦·⑧ AI 토픽 분류(topic_assign.json) 합치기 — 단어 매칭으로 못 잡은 리뷰를 AI 배정분으로 보탠다.
+//   group: 'pvoc'(⑦) | 'product'(⑧). src: 이번 화면 대상 리뷰(상품 필터 반영) — 그 안의 리뷰만 더한다.
+//   ⑦은 단어 매칭분의 긍/부정을 pvoc_intent 로 이미 판정하므로 그대로 두고 새로 더한 리뷰만 AI 판정을 쓰며,
+//   ⑧은 원래 리뷰 전체 감성을 쓰던 자리라 AI 의 '그 토픽에 대한' 평가가 있으면 그걸로 바꾼다.
+//   ⑧은 AI 가 새로 채택한 토픽(new_topics)도 항목으로 추가한다. (2026-11-11)
+function topicAssignMerge(group, items, src){
+  var ta=STATE.topicAssign; if(!ta || !ta[group]) return items;
+  var allow={}; (src||[]).forEach(function(r){ allow[String(r.review_id)]=1; });
+  if(group==='product'){
+    (ta.new_topics||[]).forEach(function(nt){
+      if(nt.group==='product' && !items.some(function(it){return it.name===nt.name;}))
+        items.push({name:nt.name, icon:'🆕', pats:[], pos:0, neg:0, neu:0, total:0, _ids:[], _cls:{}, _aiNew:true});
+    });
+  }
+  items.forEach(function(it){
+    var m=ta[group][it.name]; if(!m) return;
+    it._ids=(it._ids||[]).slice(); it._cls=it._cls||{};
+    var have={}; it._ids.forEach(function(id){ have[String(id)]=1; });
+    var added=0;
+    Object.keys(m).forEach(function(rid){
+      if(!allow[rid]) return;
+      var pol=m[rid], c=pol==='pos'?'pos':pol==='neg'?'neg':'neu';
+      if(!have[rid]){ it._ids.push(rid); it._cls[rid]=c; have[rid]=1; added++; }
+      else if(group==='product'){ it._cls[rid]=c; }
+    });
+    var pos=0, neg=0, neu=0;
+    it._ids.forEach(function(id){ var c=it._cls[String(id)]; if(c==='pos') pos++; else if(c==='neg') neg++; else neu++; });
+    it.pos=pos; it.neg=neg; it.neu=neu; it.total=pos+neg+neu; it._aiAdded=added;
+  });
+  return items;
+}
+
 // 전체 리뷰(reviews.json)에서 고정 분류 집계 — productFocus 존중
 // Taxonomy에 고정 분류(tx-pvoc-*)가 있으면 그것을 기준으로 집계 →
 // Taxonomy에서 키워드/Topic 추가·수동 분류(포함/제외)가 ⑦구매경험 VOC에 즉시 반영된다.
@@ -7044,6 +7078,7 @@ function pvjCompute(){
         it.pos=pos; it.neg=neg; it.neu=neu; it.total=pos+neg+neu; it._intentUsed=true; it._intentOrphans=orphan; it._cls=cls;
       });
     }
+    topicAssignMerge('pvoc', items, src);
     return {key:col.key, icon:col.icon, label:col.label, desc:col.desc, accent:col.accent,
             taxId:tax?tax.id:null,
             items:items, total:items.reduce(function(s,x){return s+x.total;},0)};
@@ -7192,7 +7227,9 @@ function renderProductVOC(){
     var pos=0,neg=0,neu=0,cls={}; matched.forEach(function(r){ var id=String(r.review_id); var c=senClass(r); cls[id]=c; if(c==='pos') pos++; else if(c==='neg') neg++; else neu++; });
     return {name:tp.name, icon:tp.icon||'🏷️', pats:(tp.keywords||[]).slice(), pos:pos, neg:neg, neu:neu, total:pos+neg+neu,
             _ids:matched.map(function(r){return String(r.review_id);}), _cls:cls};
-  }).filter(function(it){return it.total>0;}).sort(function(a,b){return b.total-a.total;});
+  });
+  topicAssignMerge('product', items, src);
+  items=items.filter(function(it){return it.total>0;}).sort(function(a,b){return b.total-a.total;});
   PRODVOC_DATA=items;
   if(items.length===0){
     container.innerHTML='<div style="padding:24px;text-align:center;color:var(--text-secondary);font-size:12.5px;">해당 조건의 제품 후기 언급이 없습니다.</div>';

@@ -135,6 +135,13 @@ echo  [4.45/5] 키워드 미포착 리뷰 분류 중 - 기존 키워드로만 �
 python scripts\quota_retry.py -- python scripts\classify_uncovered_reviews.py --brand "!BRAND!" --month "!MONTH!"
 if errorlevel 1 ( echo. & echo  [ERROR] 미포착 리뷰 분류 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
 
+:: [4.46/5] 구매경험 VOC / 제품경험 토픽 AI 분류 + 재검증 + 신규 토픽 (2026-11)
+::   단어 매칭만으로는 본문 리뷰 상당수가 빠져서(2026-10: 1,200건 중 326건) 전체 리뷰를 AI 로 분류
+echo.
+echo  [4.46/5] 구매경험 VOC / 제품경험 토픽 분류 중 - 전체 리뷰 AI 분류 + 재검증...
+python scripts\quota_retry.py -- python scripts\classify_topics.py --brand "!BRAND!" --month "!MONTH!" --batch 25
+if errorlevel 1 ( echo. & echo  [ERROR] 토픽 분류 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
+
 :: [4.5/5] 전월 KPI 재연결 (summary MoM + 상품 prev_*)
 ::   process_data 는 원본 prev CSV(정리·채널 병합 전) 기준으로 mom_* 를 계산해 틀린 값을 남긴다.
 ::   전월 summary.json / products.json 기준으로 다시 맞춘다(validate_data [5/5] 가 불일치를 FAIL 처리).

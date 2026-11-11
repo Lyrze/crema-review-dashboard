@@ -563,6 +563,25 @@ python scripts/auto_reverify_loop.py --brand 슬룸 --months 2026-04,2026-05,202
 
 ---
 
+### 🟠 HIGH: ⑦구매경험 VOC·⑧제품경험은 AI 토픽 분류를 합쳐 표시 (2026-11-11)
+
+**발생**: ⑦·⑧은 Taxonomy **단어 매칭**으로만 리뷰를 골랐다(⑦은 매칭된 리뷰의 긍/부정만
+`classify_pvoc_intent` 가 판정, ⑧은 AI 단계 자체가 없음). `[3.9] classify_unclassified.py` 는 '제안'만
+만들고 자사몰·예전 Taxonomy 스냅샷 기준이라 10월 미분류 260건 중 52건만 처리했다. 결과적으로
+2026-10 본문 리뷰 1,200건 중 326건이 ⑦·⑧ 어디에도 없었다("마사지 기능도 베개도 다 좋아요" 등).
+
+**규칙**:
+- `[4.46/5] classify_topics.py` 가 본문 있는 리뷰 전부를 ⑦(12토픽)·⑧(13토픽) 고정 목록으로 분류
+  (토픽별 pos/neu/neg) → **모든 배정 재검증**(토픽 오배정 X 제외·평가 교정) → 목록에 없는 제품 측면은
+  NEW 제안을 묶어 기존 토픽에 흡수하거나 3건 이상이면 신규 토픽 채택. 결과 `topic_assign.json`.
+- 대시보드 `topicAssignMerge()` 가 단어 매칭 결과에 합친다: ⑦은 새로 더한 리뷰만 AI 평가(단어 매칭분은
+  pvoc_intent 유지), ⑧은 AI 의 '그 토픽에 대한' 평가로 교체, ⑧ 신규 토픽은 🆕 항목으로 추가.
+- 토픽 이름은 `classify_topics.py` 의 PVOC/PRODUCT 와 `docs/index.html` 의 PVOC_TAXONOMY/
+  PRODUCT_TAXONOMY 가 **같아야** 합쳐진다(이름 바꾸면 양쪽 같이).
+- 채널 병합 **후** 다시 실행(진행 파일 `.topic_progress.json` 로 이미 한 리뷰는 건너뜀).
+
+---
+
 ### 🟠 HIGH: summary.json 전월 KPI(mom_*)는 전월 summary.json 기준 (2026-10-21)
 
 **발생**: `process_data.py` `calc_kpis()` 가 `mom_review_change` / `mom_review_change_pct` /
