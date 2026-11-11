@@ -124,6 +124,51 @@ def main():
             ppath.write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
             eprint(f"   {min(i + args.batch, len(todo))}/{len(todo)}")
 
+    # ── 2차: 특정 주제 없는 '전반적 평가' 리뷰 (2026-11-11) ──
+    #   1차는 구체적 주제가 있을 때만 배정해서 "좋아요 좋아요", "잘 쓰고 있어요", "그냥 그래요" 같은
+    #   전반적 평가 리뷰가 남았다. 이런 리뷰만 칭찬 '만족' / 불만 '효과 미흡'으로 보낸다(키워드가 있을 때).
+    #   사용 전·후기 예고·효과 기대·구매 사유만·배송/인사·질문은 칭찬/불만이 아니므로 미배정 유지.
+    prog.setdefault("generic", {})
+    gen_pos = "만족" if "만족" in names["praise"] else None
+    gen_neg = "효과 미흡" if "효과 미흡" in names["complaint"] else None
+    gen_todo = [(rid, r) for rid, r in targets
+                if rid in prog["done"] and not prog["done"][rid] and rid not in prog["generic"]]
+    if gen_todo and (gen_pos or gen_neg) and not args.dry_run:
+        eprint(f"  2차(전반적 평가) 대상 {len(gen_todo)}건...")
+        an3 = ClaudeAnalyzer(model=args.model)
+        for i in range(0, len(gen_todo), 25):
+            chunk = gen_todo[i:i + 25]
+            lines = "\n".join(f"<{rid}> (★{r.get('rating')}) {str(r.get('text') or '')[:300]}" for rid, r in chunk)
+            prompt = (
+                "각 리뷰를 셋 중 하나로 분류하라.\n"
+                "- POS: 제품을 **써 본 뒤** 전반적으로 좋다/만족한다/잘 쓰고 있다고 평가 (예: '좋아요', "
+                "'잘 사용하고 있어요', '생각보다 괜찮네요', '마음에 들어요').\n"
+                "- NEG: 제품을 써 본 뒤 전반적으로 별로다/기대 이하라고 평가 (예: '그냥 그래요', '좋진 않아요').\n"
+                "- NONE: 아직 사용 전·후기 예고, 효과를 기대/바라는 말, 구매 이유만, 배송·수령 인사, "
+                "질문, 의미 없는 말.\n애매하면 NONE.\n\n" + lines + "\n\n"
+                'JSON 객체로만 출력: {"리뷰ID": "POS|NEG|NONE", ...}'
+            )
+            try:
+                raw = an3.client.generate(model=an3.model, prompt=prompt,
+                                          system="당신은 한국어 리뷰 분류 전문가입니다. JSON으로만 답하세요.",
+                                          temperature=0.0)
+                res = extract_json_from_response(raw)
+                if not isinstance(res, dict):
+                    raise ValueError("JSON 객체 아님")
+            except Exception as e:  # noqa: BLE001
+                ppath.write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
+                if is_quota(e) or getattr(an3.client, "_quota_seen", False):
+                    eprint(f"[STOP] 한도 소진 — 재실행 시 이어집니다. ({str(e)[:160]})"); sys.exit(3)
+                eprint(f"[ERROR] 2차 분류 실패: {str(e)[:160]}"); sys.exit(2)
+            for rid, _ in chunk:
+                lab = str(res.get(rid) or res.get(str(rid)) or "NONE").upper()
+                prog["generic"][rid] = lab
+                if lab == "POS" and gen_pos:
+                    prog["done"][rid] = [("praise", gen_pos)]
+                elif lab == "NEG" and gen_neg:
+                    prog["done"][rid] = [("complaint", gen_neg)]
+            ppath.write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
+
     # ── 불만·개선 배정 재검증 (2026-11-11) ──
     #   1차 분류에서 "소음·진동 약함" 리뷰가 '배송 지연'에, "아직 효과 체감 전" 리뷰가 '효과 미흡'에
     #   들어가는 등 불만·개선 쪽 오배정이 섞였다. 칭찬보다 오배정 비용이 커서(불만 수치 왜곡) 이 둘만
