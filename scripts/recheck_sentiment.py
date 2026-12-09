@@ -145,16 +145,22 @@ def recheck_month(brand, month, cli, include_pos3, full=False):
                 return "fail"
             continue
         consec_err = 0
-        m = re.search(r"\[[\s\S]*\]", raw or "")
+        # 2026-12: 답이 JSON 을 두 번(정정본 포함) 내놓는 경우가 있어 greedy 정규식은 통째로 파싱 실패 →
+        # 첫 '[' 에서 시작하는 첫 JSON 값만 읽는다.
         jm = {}
-        if m:
+        st = (raw or "").find("[")
+        if st >= 0:
             try:
-                for o in json.loads(m.group(0)):
-                    jm[int(o["i"])] = LABELS.get(str(o.get("s")).strip())
+                arr, _ = json.JSONDecoder().raw_decode(raw[st:])
+                for o in arr:
+                    # '혼재' 등 정의 밖 라벨은 프롬프트 규칙(혼재=중립)대로 중립 처리
+                    jm[int(o["i"])] = LABELS.get(str(o.get("s")).strip(), "neutral")
             except Exception:
                 pass
         for j, rid in enumerate(chunk):
             new = jm.get(j)
+            if new is None and not reviews[rid].get("sentiment"):
+                continue  # 2026-12: 답이 빠진 리뷰를 done 처리하면 감성이 영구히 비므로 재시도 대상으로 남김
             done.add(rid)
             if new and new != reviews[rid].get("sentiment"):
                 fixes[rid] = new

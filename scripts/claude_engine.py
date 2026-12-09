@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any, List, Optional
 
@@ -51,7 +52,9 @@ _QUOTA_SIGNALS = ("usage limit", "session limit", "rate limit", "quota", "limit 
                   "spend limit",
                   # 2026-11: "You've hit your weekly limit · resets Nov 10, 11am" — 주간 한도도
                   # 안 잡혀 비한도(exit 2)로 즉시 중단되던 문제. 한도 신호로 인식해 리셋까지 대기.
-                  "weekly limit")
+                  "weekly limit",
+                  # 2026-12: "You've hit your 5-hour limit · resets 8:20pm" — 동일 문제.
+                  "hour limit")
 
 
 def is_quota(text) -> bool:
@@ -115,14 +118,17 @@ class ClaudeClient:
             raise RuntimeError("claude 호출 회로 차단 — 연속 비한도 실패, 사람 확인 필요")
         # system 은 프롬프트 앞에 결합 (CLI -p 는 단일 프롬프트)
         full = (system.strip() + "\n\n" + prompt) if system else prompt
-        args = [self.exe, "-p", "--model", (model or "sonnet")]
+        # 2026-12: 프로젝트 폴더에서 기본 옵션으로 부르면 호출마다 ~6.6만 토큰(CLAUDE.md·스킬·MCP 도구
+        # 설명)이 딸려 한도가 빨리 찼다. 도구/MCP/슬래시/프로젝트설정을 끄고 빈 폴더에서 실행 → ~3천 토큰.
+        args = [self.exe, "-p", "--model", (model or "sonnet"), "--tools", "",
+                "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "user"]
         last = None
         for attempt in range(max_retries):
             try:
                 r = subprocess.run(
                     args, input=full, capture_output=True, text=True,
                     encoding="utf-8", errors="replace", env=self._env,
-                    timeout=self.timeout,
+                    cwd=tempfile.gettempdir(), timeout=self.timeout,
                     shell=self.exe.lower().endswith(".cmd"),  # .cmd 는 shell 경유
                 )
                 if r.returncode == 0 and (r.stdout or "").strip():

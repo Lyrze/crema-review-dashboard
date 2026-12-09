@@ -771,3 +771,14 @@ python scripts/local_proxy.py
 | `docs/data/{브랜드}/{월}/keywords.json` | 키워드 분석 (칭찬/불만/개선) |
 | `docs/data/{브랜드}/{월}/reviews.json` | 해당 월 전체 리뷰 인덱스 (익명화 본문, PII 미포함) |
 | `data/anonymized/{브랜드}/{월}/reviews_anon.csv` | 익명화 원본 (GitHub 보관) |
+
+---
+
+### 🟠 HIGH: claude -p 호출은 빈 폴더·최소 옵션으로 (2026-12-09)
+
+**발생**: `claude_engine.ClaudeClient` 가 프로젝트 폴더에서 `claude -p --model sonnet` 만 붙여 호출해, 호출 한 번마다 CLAUDE.md·플러그인 스킬 목록·MCP 도구 설명 약 **6.6만 토큰**이 딸려 갔다("1+1" 질문도 동일). 11월 처리 중 5시간 한도가 몇 시간 만에 두 번 찼다(계정을 분리해도 마찬가지).
+
+**규칙**: 호출은 `--tools "" --strict-mcp-config --disable-slash-commands --setting-sources user` + `cwd=tempfile.gettempdir()` 로 한다 → 약 3천 토큰(20분의 1), 답 동일. AI 호출은 `claude_engine.py` 한 곳뿐이라 거기서만 관리한다.
+파이프라인을 본 계정과 분리하려면 실행 창에서 `$env:CLAUDE_CONFIG_DIR="$env:USERPROFILE\.claude-pipeline"` 설정 후 실행(처음 한 번 `claude auth login`). 한도 문구 `5-hour limit` 도 `_QUOTA_SIGNALS` 에 추가했다.
+
+**recheck_sentiment 파싱 버그(같이 고침)**: AI 가 한 배치에서 JSON 을 두 번(정정본 포함) 출력하면 greedy 정규식이 통째로 파싱 실패 → 그 배치를 판정 완료(done)로 표시해 감성이 영구히 빈 채 남았다(validate 가 감성 커버리지 98% 로 차단). 첫 JSON 만 읽고, '혼재' 같은 정의 밖 라벨은 중립 처리하며, 답이 빠진 리뷰는 done 에 넣지 않는다. 본문 없는 별점만 리뷰는 별점 기준(★4+ 긍정)으로 채운다.
