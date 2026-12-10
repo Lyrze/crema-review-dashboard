@@ -6730,7 +6730,7 @@
     "complaint": [
       {
         "word": "효과 미흡",
-        "count": 14,
+        "count": 15,
         "category": "효과없음",
         "reviews": [
           "117917",
@@ -6768,7 +6768,8 @@
           "ss_5046972846",
           "ss_5046972114",
           "ss_5039589765",
-          "cp_966360386"
+          "cp_966360386",
+          "118855"
         ],
         "by_product": [
           {
@@ -6776,11 +6777,11 @@
             "count": 6
           },
           {
-            "product": "바디 풀고컷",
-            "count": 3
+            "product": "목베개 플러스",
+            "count": 4
           },
           {
-            "product": "목베개 플러스",
+            "product": "바디 풀고컷",
             "count": 3
           },
           {
@@ -6904,6 +6905,14 @@
             "text": "뭐가 시원한건지 모르겠네요 하나도 안시원해요 단계를 올려도 강도가 강해지는지도 모르겠어요",
             "product": "목 마사지 베개 V2",
             "is_set": false
+          },
+          {
+            "review_id": "118855",
+            "rating": 5,
+            "date": "2026-08-16",
+            "text": "시원하다라는 느낌은 아직 없네요 이틀째라 그런가,.. ? 한달 써보고 리뷰할께요",
+            "product": "목베개 플러스",
+            "is_set": false
           }
         ],
         "all_review_ids": [
@@ -6920,7 +6929,8 @@
           "118828",
           "118046",
           "120319",
-          "120309"
+          "120309",
+          "118855"
         ],
         "ai_reclassified": true
       },
@@ -9617,35 +9627,6 @@
         ],
         "all_review_ids": [
           "118569"
-        ],
-        "ai_reclassified": true,
-        "source": "discovered"
-      },
-      {
-        "word": "마사지 시원함 부족",
-        "count": 1,
-        "category": null,
-        "reviews": [
-          "118855"
-        ],
-        "by_product": [
-          {
-            "product": "목베개 플러스",
-            "count": 1
-          }
-        ],
-        "review_samples": [
-          {
-            "review_id": "118855",
-            "rating": 5,
-            "date": "2026-08-16",
-            "text": "시원하다라는 느낌은 아직 없네요 이틀째라 그런가,.. ? 한달 써보고 리뷰할께요",
-            "product": "목베개 플러스",
-            "is_set": false
-          }
-        ],
-        "all_review_ids": [
-          "118855"
         ],
         "ai_reclassified": true,
         "source": "discovered"
