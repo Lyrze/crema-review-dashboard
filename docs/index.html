@@ -1688,7 +1688,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div><div class="card-title">🆕 전월 대비 신규·급증 키워드</div><div class="card-sub" id="newkw-sub">전월에 없던(또는 급증한) 키워드 — 클릭 시 관련 리뷰</div><div class="card-sub" style="margin-top:2px;">※ ‘신규’는 전월 키워드 목록에 없던 항목입니다. 분류 기준 변경·추가로 생긴 경우도 포함되므로, 고객 반응이 새로 생긴 것과 다를 수 있습니다.</div></div></div>
+      <div class="card-header"><div><div class="card-title">🆕 전월 대비 신규·급증 키워드</div><div class="card-sub" id="newkw-sub">전월에 없던(또는 급증한) 키워드 — 클릭 시 관련 리뷰</div><div class="card-sub" style="margin-top:2px;">※ 이번 달에 이름이 새로 생긴 키워드는 전월 본문 리뷰에 다시 적용해 전월 건수를 센 값으로 비교합니다. ‘신규’는 전월 리뷰에도 없던 것입니다.</div></div></div>
       <div id="negative-reviews-list"></div>
     </div>
   </section>
@@ -3519,7 +3519,10 @@ function renderNewKeywords(){
   cont.innerHTML='<div style="padding:16px;color:var(--text-secondary);font-size:12px;">전월('+prevMonth+') 대비 분석 중…</div>';
   var brand=STATE.brand||'슬룸';
   var base='data/'+encodeURIComponent(brand)+'/'+prevMonth;
-  fetchJSON(base+'/keywords.json').then(function(prevKw){
+  // 이번 달에 이름이 새로 생긴 키워드는 전월 본문 리뷰에 재적용한 건수(prev_recount.json)를 전월 값으로 쓴다
+  var recountP=fetchJSON('data/'+encodeURIComponent(brand)+'/'+STATE.month+'/prev_recount.json').catch(function(){return null;});
+  Promise.all([fetchJSON(base+'/keywords.json'), recountP]).then(function(rs){
+    var prevKw=rs[0], recount=rs[1];
     var curBi=((STATE.keywords||{}).by_intent)||{};
     var prevBi=(prevKw&&prevKw.by_intent)||{};
     // 전월 word→count 맵 (전 카테고리 통합)
@@ -3527,6 +3530,9 @@ function renderNewKeywords(){
     ['praise','complaint','improvement'].forEach(function(t){
       (prevBi[t]||[]).forEach(function(k){ prevMap[k.word]=(prevMap[k.word]||0)+(k.count||0); });
     });
+    if(recount&&recount.prev_month===prevMonth&&recount.counts){
+      Object.keys(recount.counts).forEach(function(w){ if(!prevMap[w]) prevMap[w]=recount.counts[w].count||0; });
+    }
     // 키워드 차트에 전월 대비 표시(▲/▼/🆕)를 반영해 한 번 더 그린다
     if(PREV_KW_MONTH!==prevMonth+'|'+STATE.month){ PREV_KW_MAP=prevMap; PREV_KW_MONTH=prevMonth+'|'+STATE.month; renderKwCharts(); }
     // 현재 키워드 (상품 필터 반영) — 신규(전월 0) 또는 급증(전월 대비 +50%↑ & +5건↑)
