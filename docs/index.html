@@ -3365,6 +3365,8 @@ async function kimAskAI(){
   );
 }
 
+var PREV_KW_MAP=null;   // 전월 키워드 word→count (renderNewKeywords 가 채움, 차트의 ▲/▼/🆕 표시용)
+var PREV_KW_MONTH=null;
 function renderKwBar(cid,kws,color,onClickCb){
   // 매칭 0건은 제외하고 건수 내림차순으로 실제 Top N (count||1 로 0을 1처럼 부풀리지 않음)
   var items=(kws||[]).filter(function(k){return (k.count||0)>0;})
@@ -3376,21 +3378,48 @@ function renderKwBar(cid,kws,color,onClickCb){
         scales:{x:{display:false},y:{ticks:{font:{size:10}},grid:{display:false}}}}});
     return;
   }
-  var labels=items.map(function(k){return k.word||k;});
+  var words=items.map(function(k){return k.word||k;});
   var values=items.map(function(k){return k.count||0;});
+  // 전월 대비 변화 표시(상품 필터 중엔 전월 맵이 브랜드 전체 기준이라 생략)
+  var labels=words.map(function(w,i){
+    if(!PREV_KW_MAP||STATE.productFocus||PREV_KW_MONTH!==getPrevMonth(STATE.month)+'|'+STATE.month) return w;   // 월이 바뀐 직후엔 옛 전월 맵을 쓰지 않음
+    var prev=PREV_KW_MAP[w]||0, d=values[i]-prev;
+    if(prev===0&&values[i]>=2) return w+'  🆕';
+    if(d>=3) return w+'  ▲+'+d;
+    if(d<=-3) return w+'  ▼'+d;
+    return w;
+  });
+  // 상위 3개는 진하게, 나머지는 옅게
+  var strong=color.replace(/[\d.]+\)\s*$/,'0.95)'), soft=color.replace(/[\d.]+\)\s*$/,'0.5)');
+  var bg=values.map(function(_,i){return i<3?strong:soft;});
   var clickOpt=onClickCb?{onClick:function(evt,els){
     if(!els.length) return;
     var i=els[0].index;
-    onClickCb(labels[i],values[i],$(cid),evt);
+    onClickCb(words[i],values[i],$(cid),evt);
   }}:{};
-  var cfg={type:'bar',
-    data:{labels:labels,datasets:[{data:values,backgroundColor:color,borderRadius:4,maxBarThickness:18}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+  // 막대 끝 건수 표시 (외부 플러그인 없이 직접 그림)
+  var countPlugin={id:'kwCount',afterDatasetsDraw:function(chart){
+    var ctx=chart.ctx, meta=chart.getDatasetMeta(0);
+    ctx.save(); ctx.font='700 11px sans-serif'; ctx.textBaseline='middle'; ctx.fillStyle='#475569';
+    meta.data.forEach(function(bar,i){ ctx.fillText(values[i]+'건', bar.x+6, bar.y); });
+    ctx.restore();
+  }};
+  var cfg={type:'bar',plugins:[countPlugin],
+    data:{labels:labels,datasets:[{data:values,backgroundColor:bg,borderRadius:4,maxBarThickness:18}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:36}},
       plugins:{legend:{display:false},tooltip:{enabled:true}},
       scales:{x:{beginAtZero:true,ticks:{font:{size:10},maxTicksLimit:4},grid:{color:'rgba(0,0,0,.04)'}},
-              y:{ticks:{font:{size:10}},grid:{display:false}}}}};
+              y:{ticks:{font:{size:11,weight:'600'}},grid:{display:false}}}}};
   cfg.options.onClick=clickOpt.onClick;
   ChartManager.safeInit(cid,cfg);
+}
+
+// 칭찬/불만/개선 키워드 Top10 차트 3개 (renderVOC 와 전월 맵 로드 후 재그림에서 공용)
+function renderKwCharts(){
+  var bi=((STATE.keywords||REAL_DATA.keywords)||{}).by_intent||{};
+  renderKwBar('praise-chart',filterKeywordsByProduct(bi.praise||[]),'rgba(22,163,74,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'긍정',el,evt);});
+  renderKwBar('complaint-chart',filterKeywordsByProduct(bi.complaint||[]),'rgba(220,38,38,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'부정',el,evt);});
+  renderKwBar('improve-chart',filterKeywordsByProduct(bi.improvement||[]),'rgba(245,158,11,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'개선',el,evt);});
 }
 
 function renderSkuBar(cid,prods,valueField,color,onClickCb){
@@ -3470,9 +3499,7 @@ function renderVOC(){
   })();
 
   // ── 키워드 차트 (onClick → 인사이트 팝업) — 상품 필터 시 by_product 기준 재계산 ──
-  renderKwBar('praise-chart',filterKeywordsByProduct(bi.praise||[]),'rgba(22,163,74,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'긍정',el,evt);});
-  renderKwBar('complaint-chart',filterKeywordsByProduct(bi.complaint||[]),'rgba(220,38,38,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'부정',el,evt);});
-  renderKwBar('improve-chart',filterKeywordsByProduct(bi.improvement||[]),'rgba(245,158,11,0.7)',function(word,cnt,el,evt){showCIPKeyword(word,cnt,'개선',el,evt);});
+  renderKwCharts();
   // ── 🆕 전월 대비 신규/급증 키워드 ──
   renderNewKeywords();
 }
@@ -3499,6 +3526,8 @@ function renderNewKeywords(){
     ['praise','complaint','improvement'].forEach(function(t){
       (prevBi[t]||[]).forEach(function(k){ prevMap[k.word]=(prevMap[k.word]||0)+(k.count||0); });
     });
+    // 키워드 차트에 전월 대비 표시(▲/▼/🆕)를 반영해 한 번 더 그린다
+    if(PREV_KW_MONTH!==prevMonth+'|'+STATE.month){ PREV_KW_MAP=prevMap; PREV_KW_MONTH=prevMonth+'|'+STATE.month; renderKwCharts(); }
     // 현재 키워드 (상품 필터 반영) — 신규(전월 0) 또는 급증(전월 대비 +50%↑ & +5건↑)
     var rows=[];
     [['complaint','부정'],['improvement','개선'],['praise','긍정']].forEach(function(pair){
