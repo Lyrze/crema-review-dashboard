@@ -390,33 +390,6 @@
       ]
     },
     {
-      "id": "909",
-      "name": "목 마사지 베개 V2",
-      "raw_name": "목 마사지 베개 V2 경추 마사지기 베개",
-      "price": 119000,
-      "review_count": 0,
-      "avg_rating": 0.0,
-      "rating_distribution": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0,
-        "5": 0
-      },
-      "photo_count": 0,
-      "sentiment": {
-        "positive": 0,
-        "neutral": 0,
-        "negative": 0
-      },
-      "positive_rate": 0.0,
-      "negative_rate": 0.0,
-      "prev_review_count": 0,
-      "prev_avg_rating": null,
-      "top_reviews": [],
-      "bottom_reviews": []
-    },
-    {
       "id": "636",
       "name": "허리편한케어 V2",
       "raw_name": "허리편한케어 V2 허리 마사지기",
@@ -3356,7 +3329,7 @@
     },
     {
       "id": "",
-      "name": "복부 순환 마스터 프리미엄 복부 마사지기",
+      "name": "복부순환 마스터",
       "raw_name": "복부 순환 마스터 프리미엄 복부 마사지기",
       "price": 0,
       "review_count": 1,
@@ -3386,6 +3359,33 @@
           "date": "2026-03-16"
         }
       ],
+      "bottom_reviews": []
+    },
+    {
+      "id": "909",
+      "name": "목 마사지 베개 V2",
+      "raw_name": "목 마사지 베개 V2 경추 마사지기 베개",
+      "price": 119000,
+      "review_count": 0,
+      "avg_rating": 0.0,
+      "rating_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "photo_count": 0,
+      "sentiment": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0
+      },
+      "positive_rate": 0.0,
+      "negative_rate": 0.0,
+      "prev_review_count": 0,
+      "prev_avg_rating": null,
+      "top_reviews": [],
       "bottom_reviews": []
     }
   ]

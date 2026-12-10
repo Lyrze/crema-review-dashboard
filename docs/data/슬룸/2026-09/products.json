@@ -3415,46 +3415,6 @@
       ]
     },
     {
-      "id": "469",
-      "name": "복부 순환 마스터 프리미엄 복부 마사지기",
-      "raw_name": "복부 순환 마스터 프리미엄 복부 마사지기",
-      "price": 149000,
-      "review_count": 2,
-      "avg_rating": 5.0,
-      "rating_distribution": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0,
-        "5": 2
-      },
-      "photo_count": 0,
-      "sentiment": {
-        "positive": 1,
-        "neutral": 1,
-        "negative": 0
-      },
-      "positive_rate": 50.0,
-      "negative_rate": 0.0,
-      "prev_review_count": 2,
-      "prev_avg_rating": 5.0,
-      "top_reviews": [
-        {
-          "review_id": "121190",
-          "text": "요즘 허리 때문에 병원 다니시는 엄마 사드렸더니 엄청 편하다고 좋아하셨어요",
-          "rating": 5,
-          "date": "2026-09-23"
-        },
-        {
-          "review_id": "120941",
-          "text": "꾸준한 사용이 좋겠죠",
-          "rating": 5,
-          "date": "2026-09-15"
-        }
-      ],
-      "bottom_reviews": []
-    },
-    {
       "id": "1052",
       "name": "슬룸 선물용 쇼핑백 대형 (590mmX370mm)",
       "raw_name": "슬룸 선물용 쇼핑백 대형 (590mmX370mm)",
@@ -3490,6 +3450,46 @@
           "text": "마사지 성능에 만족합니다",
           "rating": 5,
           "date": "2026-09-18"
+        }
+      ],
+      "bottom_reviews": []
+    },
+    {
+      "id": "469",
+      "name": "복부순환 마스터",
+      "raw_name": "복부 순환 마스터 프리미엄 복부 마사지기",
+      "price": 149000,
+      "review_count": 2,
+      "avg_rating": 5.0,
+      "rating_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "photo_count": 0,
+      "sentiment": {
+        "positive": 1,
+        "neutral": 1,
+        "negative": 0
+      },
+      "positive_rate": 50.0,
+      "negative_rate": 0.0,
+      "prev_review_count": 2,
+      "prev_avg_rating": 5.0,
+      "top_reviews": [
+        {
+          "review_id": "121190",
+          "text": "요즘 허리 때문에 병원 다니시는 엄마 사드렸더니 엄청 편하다고 좋아하셨어요",
+          "rating": 5,
+          "date": "2026-09-23"
+        },
+        {
+          "review_id": "120941",
+          "text": "꾸준한 사용이 좋겠죠",
+          "rating": 5,
+          "date": "2026-09-15"
         }
       ],
       "bottom_reviews": []
