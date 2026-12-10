@@ -1688,7 +1688,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div><div class="card-title">🆕 전월 대비 신규·급증 키워드</div><div class="card-sub" id="newkw-sub">전월에 없던(또는 급증한) 키워드 — 클릭 시 관련 리뷰</div><div class="card-sub" style="margin-top:2px;">※ 이번 달에 이름이 새로 생긴 키워드는 전월 본문 리뷰에 다시 적용해 전월 건수를 센 값으로 비교합니다. ‘신규’는 전월 리뷰에도 없던 것입니다.</div></div></div>
+      <div class="card-header"><div><div class="card-title">🆕 전월 대비 신규·급증 키워드</div><div class="card-sub" id="newkw-sub">전월에 없던(또는 급증한) 키워드 — 클릭 시 관련 리뷰</div><div class="card-sub" style="margin-top:2px;">※ 같은 주제의 키워드(예: 부위별 통증 완화)는 한 묶음으로 합쳐 비교하고, 이름이 새로 생긴 키워드는 전월 본문 리뷰에 다시 적용해 전월 건수를 셉니다. ‘신규’는 전월 리뷰에도 없던 주제입니다.</div></div></div>
       <div id="negative-reviews-list"></div>
     </div>
   </section>
@@ -3521,8 +3521,12 @@ function renderNewKeywords(){
   var base='data/'+encodeURIComponent(brand)+'/'+prevMonth;
   // 이번 달에 이름이 새로 생긴 키워드는 전월 본문 리뷰에 재적용한 건수(prev_recount.json)를 전월 값으로 쓴다
   var recountP=fetchJSON('data/'+encodeURIComponent(brand)+'/'+STATE.month+'/prev_recount.json').catch(function(){return null;});
-  Promise.all([fetchJSON(base+'/keywords.json'), recountP]).then(function(rs){
-    var prevKw=rs[0], recount=rs[1];
+  // 주제 묶음(keyword_themes.json): 월마다 쪼개는 단위가 다른 키워드를 같은 주제로 합쳐 비교한다
+  var themesP=fetchJSON('data/'+encodeURIComponent(brand)+'/keyword_themes.json').catch(function(){return null;});
+  // 상품 필터 시 전월 리뷰의 상품 정보가 필요
+  var prevRvP=STATE.productFocus ? fetchJSON(base+'/reviews.json').catch(function(){return null;}) : Promise.resolve(null);
+  Promise.all([fetchJSON(base+'/keywords.json'), recountP, themesP, prevRvP]).then(function(rs){
+    var prevKw=rs[0], recount=rs[1], themeTbl=rs[2]||{}, prevRvs=(rs[3]&&rs[3].reviews)||null;
     var curBi=((STATE.keywords||{}).by_intent)||{};
     var prevBi=(prevKw&&prevKw.by_intent)||{};
     // 전월 word→count 맵 (전 카테고리 통합)
@@ -3536,16 +3540,45 @@ function renderNewKeywords(){
     // 키워드 차트에 전월 대비 표시(▲/▼/🆕)를 반영해 한 번 더 그린다
     if(PREV_KW_MONTH!==prevMonth+'|'+STATE.month){ PREV_KW_MAP=prevMap; PREV_KW_MONTH=prevMonth+'|'+STATE.month; renderKwCharts(); }
     // 현재 키워드 (상품 필터 반영) — 신규(전월 0) 또는 급증(전월 대비 +50%↑ & +5건↑)
+    // 주제 묶음 단위로 집계: 같은 주제의 키워드 리뷰를 합집합(중복 제거)해 이번 달·전월 건수를 센다
     var rows=[];
+    var curRv=STATE.reviewsById||{};
+    var focus=STATE.productFocus;
+    function inFocus(rv){ return !focus || (rv && (rv.products||[rv.product]).indexOf(focus)>=0); }
     [['complaint','부정'],['improvement','개선'],['praise','긍정']].forEach(function(pair){
       var t=pair[0], type=pair[1];
-      filterKeywordsByProduct(curBi[t]||[]).forEach(function(k){
-        var cur=k.count||0, prev=prevMap[k.word]||0;
+      var w2t={};
+      Object.keys(themeTbl[t]||{}).forEach(function(th){ themeTbl[t][th].forEach(function(w){ w2t[w]=th; }); });
+      function tOf(w){ return w2t[w]||w; }
+      var cg={}, pg={};
+      function grp(g,name){ return g[name]||(g[name]={ids:{},words:[]}); }
+      (curBi[t]||[]).forEach(function(k){
+        var g=grp(cg,tOf(k.word)), n=0;
+        (k.all_review_ids||[]).forEach(function(id){ id=String(id); if(inFocus(curRv[id])&&!g.ids[id]){ g.ids[id]=1; n++; } });
+        if(n>0) g.words.push({word:k.word,count:n});
+      });
+      (prevBi[t]||[]).forEach(function(k){
+        var g=grp(pg,tOf(k.word));
+        (k.all_review_ids||[]).forEach(function(id){ id=String(id); if(!focus||inFocus(prevRvs&&prevRvs[id])) g.ids[id]=1; });
+      });
+      // 이번 달에 이름이 새로 생긴 키워드: 전월 본문 재집계(prev_recount) 리뷰도 전월 건수에 합산
+      if(recount&&recount.prev_month===prevMonth&&recount.counts){
+        Object.keys(recount.counts).forEach(function(w){
+          var c=recount.counts[w]; if(c.type!==t) return;
+          var g=grp(pg,tOf(w));
+          (c.ids||[]).forEach(function(id){ id=String(id); if(!focus||inFocus(prevRvs&&prevRvs[id])) g.ids[id]=1; });
+        });
+      }
+      Object.keys(cg).forEach(function(name){
+        var g=cg[name], cur=Object.keys(g.ids).length, prev=pg[name]?Object.keys(pg[name].ids).length:0;
         var isNew = prev===0 && cur>=2;
         var isSurge = prev>0 && cur>=prev*1.5 && (cur-prev)>=5;
-        if(isNew||isSurge){
-          rows.push({word:k.word, type:type, cur:cur, prev:prev, isNew:isNew, delta:cur-prev, bp:(k.by_product||[])});
-        }
+        if(!(isNew||isSurge)) return;
+        var bpm={};
+        Object.keys(g.ids).forEach(function(id){ var rv=curRv[id]; if(!rv) return; (rv.products||[rv.product]).forEach(function(p){ if(p) bpm[p]=(bpm[p]||0)+1; }); });
+        var bp=Object.keys(bpm).map(function(p){return {product:p,count:bpm[p]};});
+        g.words.sort(function(a,b){return b.count-a.count;});
+        rows.push({word:name, mainWord:(g.words[0]||{word:name}).word, members:g.words, type:type, cur:cur, prev:prev, isNew:isNew, delta:cur-prev, bp:bp});
       });
     });
     // 신규 우선 + 증가량 큰 순
@@ -3561,7 +3594,15 @@ function renderNewKeywords(){
       var badge=r.isNew?'<span style="background:#dc2626;color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:8px;margin-left:6px;">NEW</span>'
                        :'<span style="background:rgba(217,119,6,.15);color:#b45309;font-size:9px;font-weight:800;padding:1px 6px;border-radius:8px;margin-left:6px;">▲'+r.delta+'</span>';
       var meta=r.isNew?('전월 0 → '+r.cur+'건'):('전월 '+r.prev+' → '+r.cur+'건');
-      var safeWord=r.word.replace(/'/g,"\\'");
+      var safeWord=(r.mainWord||r.word).replace(/'/g,"\\'");
+      // 주제에 묶인 키워드(2개 이상이면 표시, 클릭 → 그 키워드 리뷰)
+      var memberHtml='';
+      if((r.members||[]).length>1){
+        memberHtml='<div style="font-size:10px;color:var(--text-secondary);margin-top:4px;line-height:1.5;">포함: '+r.members.slice(0,6).map(function(m){
+          var sw=m.word.replace(/'/g,"\\'");
+          return '<span onclick="event.stopPropagation();openKeywordReviewsModal(\''+sw+'\','+(STATE.productFocus?'\''+STATE.productFocus.replace(/'/g,"\\'")+'\'':'null')+',\''+r.type+'\')" style="cursor:pointer;text-decoration:underline dotted;">'+escapeHtml(m.word)+' '+m.count+'</span>';
+        }).join(' · ')+'</div>';
+      }
       // SKU 분포 — 키워드 전체 매칭 대비 각 SKU 비중
       var bpTotal=(r.bp||[]).reduce(function(s,b){return s+(b.count||0);},0);
       var skuRows='';
@@ -3584,10 +3625,11 @@ function renderNewKeywords(){
         'style="border:1px solid var(--border);border-left:3px solid '+typeColor[r.type]+';border-radius:10px;padding:10px 12px;background:var(--surface);">'+
         '<div onclick="openKeywordReviewsModal(\''+safeWord+'\','+(STATE.productFocus?'\''+STATE.productFocus.replace(/'/g,"\\'")+'\'':'null')+',\''+r.type+'\')" style="cursor:pointer;" title="클릭 → '+escapeHtml(r.word)+' 관련 리뷰">'+
           '<div style="font-size:12.5px;font-weight:700;color:var(--text);">'+escapeHtml(r.word)+badge+'</div>'+
-          '<div style="font-size:10.5px;color:var(--text-secondary);margin-top:3px;">'+r.type+' · '+meta+' · 총 '+(bpTotal||r.cur)+'건</div>'+
+          '<div style="font-size:10.5px;color:var(--text-secondary);margin-top:3px;">'+r.type+' · '+meta+'</div>'+
+          memberHtml+
         '</div>'+
         '<div style="margin-top:6px;border-top:1px dashed var(--border);padding-top:6px;">'+
-          '<div style="font-size:9.5px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;">SKU 분포 (키워드 내 비중)</div>'+
+          '<div style="font-size:9.5px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;">SKU 분포 (주제 내 비중)</div>'+
           skuRows+
         '</div>'+
       '</div>';
