@@ -3385,10 +3385,10 @@ function renderKwBar(cid,kws,color,onClickCb){
   var labels=words.map(function(w,i){
     if(!PREV_KW_MAP||STATE.productFocus||PREV_KW_MONTH!==getPrevMonth(STATE.month)+'|'+STATE.month) return w;   // 월이 바뀐 직후엔 옛 전월 맵을 쓰지 않음
     var prev=PREV_KW_MAP[w]||0, d=values[i]-prev;
-    if(prev===0&&values[i]>=2) return w+'  🆕';
-    if(d>=3) return w+'  ▲+'+d;
-    if(d<=-3) return w+'  ▼'+d;
-    return w;
+    if(prev===0) return w+'  🆕';        // 전월에 없던 키워드
+    if(d>0) return w+'  ▲+'+d;
+    if(d<0) return w+'  ▼'+d;
+    return w+'  ＝';                      // 전월과 같음
   });
   // 상위 3개는 진하게, 나머지는 옅게
   var strong=color.replace(/[\d.]+\)\s*$/,'0.95)'), soft=color.replace(/[\d.]+\)\s*$/,'0.5)');
