@@ -7902,7 +7902,7 @@ function renderSKUScorecards(){
     var dSHtml=dS===null?'':'<span class="sku-sc-delta '+(dS>=0?'up':'down')+'">'+(dS>=0?'▲':'▼')+Math.abs(dS).toFixed(2)+'</span>';
     var negKws=negPool.map(function(k){
         var bp=(k.by_product||[]).find(function(b){return b.product===p.name;});
-        return (bp&&bp.count>0)?{word:k.word,count:bp.count}:null;
+        return (bp&&bp.count>=3)?{word:k.word,count:bp.count}:null;   // 3건 미만은 핵심 키워드로 보지 않음
       }).filter(Boolean).sort(function(a,b){return b.count-a.count;}).slice(0,2);
     var safeP=p.name.replace(/'/g,"\\'");
     var chips=negKws.length
@@ -7910,7 +7910,7 @@ function renderSKUScorecards(){
           var sw=k.word.replace(/'/g,"\\'");
           return '<span class="sku-sc-chip" onclick="openKeywordReviewsModal(\''+sw+'\',\''+safeP+'\',\'부정\')" title="'+escapeHtml(k.word)+' 관련 리뷰 보기 ('+k.count+'건)">'+escapeHtml(k.word)+'</span>';
         }).join('')
-      : '<span style="color:var(--text-secondary);font-size:11px;">—</span>';
+      : '<span style="color:var(--text-secondary);font-size:11px;">뚜렷한 키워드 없음 (3건 이상 없음)</span>';
     var posR=p.positive_rate!=null?p.positive_rate.toFixed(1):'—';
     var photo=p.photo_count!=null?(' · 📷 '+fmt(p.photo_count)+'장'):'';
     return '<div class="sku-score-card '+health+'">'+
