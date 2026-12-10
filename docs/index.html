@@ -7919,7 +7919,8 @@ function renderSKUScorecards(){
   var top=prods.slice(0,5);
   if(!top.length){ el.innerHTML='<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-secondary);font-size:12px;">표시할 상품 데이터가 없습니다.</div>'; return; }
   var bi=(STATE.keywords&&STATE.keywords.by_intent)||{};
-  var negPool=(bi.complaint||[]).concat(bi.improvement||[]);
+  // 칩 클릭 시 모달이 키워드를 찾으려면 실제 유형(불만/개선)을 알아야 함
+  var negPool=(bi.complaint||[]).map(function(k){return {k:k,t:'부정'};}).concat((bi.improvement||[]).map(function(k){return {k:k,t:'개선'};}));
   el.innerHTML=top.map(function(p){
     var negR=p.negative_rate!=null?p.negative_rate:0;
     var rat=p.avg_rating||0;
@@ -7929,15 +7930,16 @@ function renderSKUScorecards(){
     var dS=(p.prev_avg_rating!=null&&p.prev_avg_rating!==undefined)?(rat-p.prev_avg_rating):null;
     var dRHtml=dR===null?'':'<span class="sku-sc-delta '+(dR>=0?'up':'down')+'">'+(dR>=0?'▲':'▼')+Math.abs(dR)+'</span>';
     var dSHtml=dS===null?'':'<span class="sku-sc-delta '+(dS>=0?'up':'down')+'">'+(dS>=0?'▲':'▼')+Math.abs(dS).toFixed(2)+'</span>';
-    var negKws=negPool.map(function(k){
+    var negKws=negPool.map(function(e){
+        var k=e.k;
         var bp=(k.by_product||[]).find(function(b){return b.product===p.name;});
-        return (bp&&bp.count>=3)?{word:k.word,count:bp.count}:null;   // 3건 미만은 핵심 키워드로 보지 않음
+        return (bp&&bp.count>=3)?{word:k.word,count:bp.count,type:e.t}:null;   // 3건 미만은 핵심 키워드로 보지 않음
       }).filter(Boolean).sort(function(a,b){return b.count-a.count;}).slice(0,2);
     var safeP=p.name.replace(/'/g,"\\'");
     var chips=negKws.length
       ? negKws.map(function(k){
           var sw=k.word.replace(/'/g,"\\'");
-          return '<span class="sku-sc-chip" onclick="openKeywordReviewsModal(\''+sw+'\',\''+safeP+'\',\'부정\')" title="'+escapeHtml(k.word)+' 관련 리뷰 보기 ('+k.count+'건)">'+escapeHtml(k.word)+'</span>';
+          return '<span class="sku-sc-chip" onclick="openKeywordReviewsModal(\''+sw+'\',\''+safeP+'\',\''+k.type+'\')" title="'+escapeHtml(k.word)+' 관련 리뷰 보기 ('+k.count+'건)">'+escapeHtml(k.word)+'</span>';
         }).join('')
       : '<span style="color:var(--text-secondary);font-size:11px;">뚜렷한 키워드 없음 (3건 이상 없음)</span>';
     var posR=p.positive_rate!=null?p.positive_rate.toFixed(1):'—';

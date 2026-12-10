@@ -4263,11 +4263,11 @@
             "count": 17
           },
           {
-            "product": "목베개 플러스",
+            "product": "발편한케어 V1",
             "count": 9
           },
           {
-            "product": "발편한케어 V1",
+            "product": "목베개 플러스",
             "count": 9
           },
           {
@@ -4276,6 +4276,10 @@
           },
           {
             "product": "넥숄더 프로",
+            "count": 2
+          },
+          {
+            "product": "목편한케어 플라잉",
             "count": 2
           },
           {
@@ -4297,10 +4301,6 @@
           {
             "product": "팔꿈치 마사지기 연장벨트",
             "count": 2
-          },
-          {
-            "product": "목편한케어 플라잉",
-            "count": 1
           },
           {
             "product": "종아리편한케어",
@@ -6113,6 +6113,10 @@
           {
             "product": "바디 풀고컷",
             "count": 1
+          },
+          {
+            "product": "목편한케어 플라잉",
+            "count": 1
           }
         ],
         "review_samples": [
@@ -6645,12 +6649,12 @@
             "count": 3
           },
           {
-            "product": "넥숄더 프로",
+            "product": "목편한케어 플라잉",
             "count": 2
           },
           {
-            "product": "목편한케어 플라잉",
-            "count": 1
+            "product": "넥숄더 프로",
+            "count": 2
           },
           {
             "product": "어댑터",
@@ -6973,6 +6977,10 @@
           {
             "product": "목베개 플러스",
             "count": 5
+          },
+          {
+            "product": "발편한케어 V1",
+            "count": 1
           },
           {
             "product": "손편한케어",
@@ -7802,8 +7810,12 @@
             "count": 3
           },
           {
+            "product": "목베개 스트레칭 베개",
+            "count": 1
+          },
+          {
             "product": "목베개",
-            "count": 2
+            "count": 1
           }
         ],
         "review_samples": [
@@ -10655,6 +10667,10 @@
             "count": 3
           },
           {
+            "product": "발편한케어 V1",
+            "count": 1
+          },
+          {
             "product": "케이블",
             "count": 1
           },
@@ -11870,6 +11886,10 @@
           {
             "product": "골반 마사지기",
             "count": 1
+          },
+          {
+            "product": "목편한케어 플라잉",
+            "count": 1
           }
         ],
         "review_samples": [
@@ -12331,7 +12351,7 @@
             "count": 1
           },
           {
-            "product": "목베개",
+            "product": "목베개 스트레칭 베개",
             "count": 1
           },
           {
@@ -13007,7 +13027,7 @@
         "by_product": [
           {
             "product": "목 마사지 베개 V2",
-            "count": 50
+            "count": 52
           },
           {
             "product": "목베개 플러스",
@@ -13963,18 +13983,18 @@
         "by_product": [
           {
             "product": "목 마사지 베개 V2",
-            "count": 8
+            "count": 9
           },
           {
             "product": "목베개 플러스",
             "count": 6
           },
           {
-            "product": "넥숄더 프로",
+            "product": "팔꿈치 마사지기",
             "count": 1
           },
           {
-            "product": "팔꿈치 마사지기",
+            "product": "넥숄더 프로",
             "count": 1
           },
           {
@@ -15855,6 +15875,10 @@
           {
             "product": "목 마사지 베개 V2",
             "count": 4
+          },
+          {
+            "product": "발편한케어 V1",
+            "count": 1
           }
         ],
         "review_samples": [
@@ -16417,6 +16441,10 @@
           {
             "product": "목 마사지 베개 V2",
             "count": 2
+          },
+          {
+            "product": "발편한케어 V1",
+            "count": 1
           }
         ],
         "review_samples": [
