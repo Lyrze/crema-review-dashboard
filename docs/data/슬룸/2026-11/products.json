@@ -16,12 +16,12 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 492,
-        "neutral": 155,
-        "negative": 119
+        "positive": 509,
+        "neutral": 136,
+        "negative": 121
       },
-      "positive_rate": 64.23,
-      "negative_rate": 15.54,
+      "positive_rate": 66.45,
+      "negative_rate": 15.8,
       "prev_review_count": 630,
       "prev_avg_rating": 4.26,
       "top_reviews": [
@@ -405,11 +405,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 136,
-        "neutral": 32,
+        "positive": 139,
+        "neutral": 29,
         "negative": 18
       },
-      "positive_rate": 73.12,
+      "positive_rate": 74.73,
       "negative_rate": 9.68,
       "prev_review_count": 176,
       "prev_avg_rating": 4.5,
@@ -662,11 +662,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 79,
-        "neutral": 33,
+        "positive": 81,
+        "neutral": 31,
         "negative": 20
       },
-      "positive_rate": 59.85,
+      "positive_rate": 61.36,
       "negative_rate": 15.15,
       "prev_review_count": 155,
       "prev_avg_rating": 4.21,
@@ -943,11 +943,11 @@
       },
       "photo_count": 1,
       "sentiment": {
-        "positive": 45,
-        "neutral": 18,
+        "positive": 47,
+        "neutral": 16,
         "negative": 7
       },
-      "positive_rate": 64.29,
+      "positive_rate": 67.14,
       "negative_rate": 10.0,
       "prev_review_count": 96,
       "prev_avg_rating": 4.53,
@@ -1182,11 +1182,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 45,
-        "neutral": 12,
+        "positive": 47,
+        "neutral": 10,
         "negative": 4
       },
-      "positive_rate": 73.77,
+      "positive_rate": 77.05,
       "negative_rate": 6.56,
       "prev_review_count": 171,
       "prev_avg_rating": 4.51,
@@ -1415,11 +1415,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 14,
-        "neutral": 19,
+        "positive": 16,
+        "neutral": 17,
         "negative": 3
       },
-      "positive_rate": 38.89,
+      "positive_rate": 44.44,
       "negative_rate": 8.33,
       "prev_review_count": 24,
       "prev_avg_rating": 4.08,
@@ -2081,11 +2081,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 2,
-        "neutral": 11,
+        "positive": 4,
+        "neutral": 9,
         "negative": 3
       },
-      "positive_rate": 12.5,
+      "positive_rate": 25.0,
       "negative_rate": 18.75,
       "prev_review_count": 22,
       "prev_avg_rating": 4.5,
@@ -2224,11 +2224,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 5,
-        "neutral": 8,
+        "positive": 6,
+        "neutral": 7,
         "negative": 1
       },
-      "positive_rate": 35.71,
+      "positive_rate": 42.86,
       "negative_rate": 7.14,
       "prev_review_count": 8,
       "prev_avg_rating": 4.5,
@@ -2349,11 +2349,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 5,
-        "neutral": 7,
+        "positive": 6,
+        "neutral": 6,
         "negative": 0
       },
-      "positive_rate": 41.67,
+      "positive_rate": 50.0,
       "negative_rate": 0.0,
       "prev_review_count": 6,
       "prev_avg_rating": 4.67,
@@ -2468,11 +2468,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 7,
-        "neutral": 2,
+        "positive": 8,
+        "neutral": 1,
         "negative": 0
       },
-      "positive_rate": 77.78,
+      "positive_rate": 88.89,
       "negative_rate": 0.0,
       "prev_review_count": 18,
       "prev_avg_rating": 4.28,
@@ -2914,11 +2914,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 3,
-        "neutral": 1,
+        "positive": 4,
+        "neutral": 0,
         "negative": 0
       },
-      "positive_rate": 75.0,
+      "positive_rate": 100.0,
       "negative_rate": 0.0,
       "prev_review_count": 2,
       "prev_avg_rating": 5.0,

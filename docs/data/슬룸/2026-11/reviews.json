@@ -1157,7 +1157,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122354": {
       "rating": 5,
@@ -1183,7 +1183,7 @@
         "목베개 플러스"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122356": {
       "rating": 4,
@@ -1949,7 +1949,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122418": {
       "rating": 5,
@@ -2614,7 +2614,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "negative"
     },
     "122472": {
       "rating": 5,
@@ -3160,7 +3160,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "negative"
     },
     "122516": {
       "rating": 5,
@@ -3719,7 +3719,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122559": {
       "rating": 5,
@@ -3927,7 +3927,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122575": {
       "rating": 5,
@@ -4057,7 +4057,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122585": {
       "rating": 4,
@@ -4317,7 +4317,7 @@
         "넥숄더 힐링케어 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122607": {
       "rating": 3,
@@ -4395,7 +4395,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122615": {
       "rating": 5,
@@ -4747,7 +4747,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122642": {
       "rating": 5,
@@ -5853,7 +5853,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122736": {
       "rating": 5,
@@ -6255,7 +6255,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122769": {
       "rating": 3,
@@ -7087,7 +7087,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122837": {
       "rating": 5,
@@ -8282,7 +8282,7 @@
         "골반 마사지기"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122935": {
       "rating": 5,
@@ -8373,7 +8373,7 @@
         "팔꿈치 마사지기"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122942": {
       "rating": 5,
@@ -8894,7 +8894,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "122987": {
       "rating": 5,
@@ -9596,7 +9596,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123041": {
       "rating": 5,
@@ -9765,7 +9765,7 @@
         "골반 마사지기"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123055": {
       "rating": 5,
@@ -10351,7 +10351,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123103": {
       "rating": 5,
@@ -11548,7 +11548,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123200": {
       "rating": 5,
@@ -11704,7 +11704,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123213": {
       "rating": 5,
@@ -11834,7 +11834,7 @@
         "목 마사지 베개 V2"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123223": {
       "rating": 1,
@@ -12275,7 +12275,7 @@
         "발편한케어 V1"
       ],
       "is_set": false,
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "123259": {
       "rating": 4,
@@ -14203,7 +14203,7 @@
       "product": "넥숄더 프로",
       "text": "평소 뭉쳐있던 어깨와 목 풀기 좋은거 같아요\n온열기능은 약하네요",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5111723369": {
       "rating": 5,
@@ -14211,7 +14211,7 @@
       "product": "목베개",
       "text": "빠른배송 감사합니다",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5111670637": {
       "rating": 5,
@@ -14267,7 +14267,7 @@
       "product": "케이블",
       "text": "배송 빠르게 잘 받았어요",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5111026585": {
       "rating": 5,
@@ -14275,7 +14275,7 @@
       "product": "어댑터",
       "text": "배송 빠르게 잘 받았어요",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5111004280": {
       "rating": 5,
@@ -14283,7 +14283,7 @@
       "product": "발편한케어 V1",
       "text": "신속하게 배송되어 잘 수령하였습니다.",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5110962913": {
       "rating": 5,
@@ -14339,7 +14339,7 @@
       "product": "팔꿈치 마사지기",
       "text": "간편하고 사용하기 좋아요 \n 마사지 크림 없는게 아쉽네요",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5110250607": {
       "rating": 2,
@@ -14635,7 +14635,7 @@
       "product": "넥숄더 프로",
       "text": "받자마자 해봤는데 시원하네요 슴모근 쪽도 해보는데 하다보니 내가 위치를 위 아래로 조금씩 옮기면서 하니 좋은거 같아요\n온열 기능은 좀 약한거 같아요\n좋은 효과를 기대하면 열심히 해보고\n사용후 후기 더 올릴께요",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5106988762": {
       "rating": 5,
@@ -14867,7 +14867,7 @@
       "product": "목 마사지 베개 V2",
       "text": "배송도 빠르고 잘 받았습니다",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5104491426": {
       "rating": 3,
@@ -15019,7 +15019,7 @@
       "product": "허리편한케어 V2",
       "text": "허리가 불편해서 통증의학과, 신경외과 통원중인데\nSNS와 상품후기보고 구매해봤습니다.\n온열기능하고 EMS만 써봤는데 전기강도는 제법 세게느껴지고 온열도 좋네요\n효과는 꾸준히 사용해봐야 알거같습니다.",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5103491851": {
       "rating": 5,
@@ -15171,7 +15171,7 @@
       "product": "팔꿈치 마사지기",
       "text": "남편이 사회인야구에서 투수로 활동하고 있어서 평소 팔꿈치와 팔 주변 근육 관리에 신경을 많이 쓰는 편이에요. 그래서 이번에 남편의 운동 후 관리용으로 사용하게 되었습니다.\n\n물론 이런 제품 하나로 팔꿈치 통증이 치료되는 것은 아니겠지만, 운동 후 근육을 관리하는 보조적인 용도로 활용하기에는 좋을 것 같아요.\n\n남편처럼 사회인야구를 하거나 테니스, 헬스 등 팔을 많이 사용하는 운동을 즐기는 분들이라면 평소 근육 관리용으로 고려해 볼 만한 제품이라고 생각합니다.\n\n앞으로도 남편이 운동 후 꾸준히 사용하면서 팔꿈치와 팔 주변 근육을 관리하는 데 활용할 예정이에요.",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5102187119": {
       "rating": 5,
@@ -15579,7 +15579,7 @@
       "product": "목베개 플러스",
       "text": "잘받았습니다 잘 쓰겠습니다",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5098217028": {
       "rating": 5,
@@ -15723,7 +15723,7 @@
       "product": "허리편한케어 V2",
       "text": "잘 받았어요 감사합니다.",
       "channel": "스마트스토어",
-      "sentiment": "neutral"
+      "sentiment": "positive"
     },
     "ss_5096331584": {
       "rating": 5,

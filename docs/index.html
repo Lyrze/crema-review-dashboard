@@ -1648,6 +1648,7 @@
       <div>
         <div class="section-title"><span class="drag-handle" title="드래그해서 이동">⠿</span><span class="sec-num">6</span>상품 VOC <span class="ai-tag">✦ AI</span></div>
         <div class="section-subtitle">키워드 분석 · 긍정 / 부정 / 개선 제안</div>
+        <div style="font-size:10.5px;color:var(--text-secondary);margin-top:3px;">※ 긍정률·부정률은 전체 리뷰 대비 비율이며, 긍정도 부정도 아닌 중립 리뷰는 별도라 두 비율의 합이 100%가 아닐 수 있습니다.</div>
       </div>
     </div>
     <!-- 🟢 칭찬 -->
@@ -7084,15 +7085,17 @@ function pvjCompute(){
       items.forEach(function(it){
         var im=STATE.pvocIntent.topics[it.name];
         if(!im){ it._intentMissing=true; return; }  // 데이터 없는 토픽 → 별점/감성 유지
-        var posSet={}, negSet={};
+        var posSet={}, negSet={}, neuSet={};
         (im.pos||[]).forEach(function(id){ posSet[String(id)]=1; });
         (im.neg||[]).forEach(function(id){ negSet[String(id)]=1; });
+        (im.neu||[]).forEach(function(id){ neuSet[String(id)]=1; });   // 2026-12: 그 토픽에 대해 긍·부정이 아닌 리뷰(구매 동기만 등)
         var pos=0, neg=0, neu=0, orphan=0, cls={};
         (it._ids||[]).forEach(function(id){
           id=String(id);
           var c;
           if(negSet[id]) c='neg';
           else if(posSet[id]) c='pos';
+          else if(neuSet[id]) c='neu';
           else {
             // pvoc_intent.json에 아직 없는(새로 들어왔거나 파이프라인 갱신 후 재분류 안 된)
             // 리뷰 — 예전엔 무조건 긍정으로 카운트해서 부정 리뷰가 긍정으로 잘못
@@ -7108,6 +7111,15 @@ function pvjCompute(){
       });
     }
     topicAssignMerge('pvoc', items, src);
+    // 2026-12: AI 검수로 '그 토픽과 무관'으로 확인된 리뷰는 제외 (단어만 걸린 오분류 — 예: 재구매에 연장벨트 문의)
+    var exMap=(STATE.topicAssign&&STATE.topicAssign.exclude&&STATE.topicAssign.exclude.pvoc)||{};
+    items.forEach(function(it){
+      var xl=exMap[it.name]; if(!xl||!xl.length) return;
+      var xs={}; xl.forEach(function(id){ xs[String(id)]=1; });
+      it._ids=(it._ids||[]).filter(function(id){ return !xs[String(id)]; });
+      var p2=0,n2=0,u2=0; it._ids.forEach(function(id){ var c=(it._cls||{})[String(id)]; if(c==='pos') p2++; else if(c==='neg') n2++; else u2++; });
+      it.pos=p2; it.neg=n2; it.neu=u2; it.total=p2+n2+u2;
+    });
     return {key:col.key, icon:col.icon, label:col.label, desc:col.desc, accent:col.accent,
             taxId:tax?tax.id:null,
             items:items, total:items.reduce(function(s,x){return s+x.total;},0)};
