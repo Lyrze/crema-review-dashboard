@@ -3,25 +3,25 @@
   "month": "2026-11",
   "generated_at": "2026-12-09T18:53:04.428368",
   "kpis": {
-    "total_reviews": 1400,
-    "avg_rating": 4.42,
+    "total_reviews": 1434,
+    "avg_rating": 4.41,
     "rating_distribution": {
-      "1": 69,
-      "2": 36,
-      "3": 109,
-      "4": 210,
-      "5": 976
+      "1": 73,
+      "2": 38,
+      "3": 112,
+      "4": 211,
+      "5": 1000
     },
     "photo_review_count": 458,
     "photo_review_rate": 38.6,
-    "positive_count": 928,
-    "neutral_count": 287,
-    "negative_count": 185,
-    "positive_rate": 66.29,
-    "negative_rate": 13.21,
-    "mom_review_change": -90,
-    "mom_review_change_pct": -6.0,
-    "mom_rating_change": 0.05
+    "positive_count": 1017,
+    "neutral_count": 219,
+    "negative_count": 198,
+    "positive_rate": 70.92,
+    "negative_rate": 13.81,
+    "mom_review_change": -56,
+    "mom_review_change_pct": -3.8,
+    "mom_rating_change": 0.04
   },
   "timeline": [
     {
@@ -31,33 +31,33 @@
     },
     {
       "date": "2026-11-02",
-      "count": 53,
-      "avg_rating": 4.53
+      "count": 54,
+      "avg_rating": 4.46
     },
     {
       "date": "2026-11-03",
-      "count": 49,
-      "avg_rating": 4.02
+      "count": 50,
+      "avg_rating": 4.04
     },
     {
       "date": "2026-11-04",
-      "count": 52,
-      "avg_rating": 4.6
+      "count": 53,
+      "avg_rating": 4.57
     },
     {
       "date": "2026-11-05",
-      "count": 44,
-      "avg_rating": 4.32
-    },
-    {
-      "date": "2026-11-06",
-      "count": 39,
+      "count": 45,
       "avg_rating": 4.33
     },
     {
+      "date": "2026-11-06",
+      "count": 42,
+      "avg_rating": 4.29
+    },
+    {
       "date": "2026-11-07",
-      "count": 46,
-      "avg_rating": 4.07
+      "count": 47,
+      "avg_rating": 4.09
     },
     {
       "date": "2026-11-08",
@@ -66,33 +66,33 @@
     },
     {
       "date": "2026-11-09",
-      "count": 50,
-      "avg_rating": 4.54
+      "count": 53,
+      "avg_rating": 4.57
     },
     {
       "date": "2026-11-10",
-      "count": 55,
-      "avg_rating": 4.75
+      "count": 58,
+      "avg_rating": 4.72
     },
     {
       "date": "2026-11-11",
-      "count": 64,
-      "avg_rating": 4.38
+      "count": 65,
+      "avg_rating": 4.32
     },
     {
       "date": "2026-11-12",
-      "count": 50,
-      "avg_rating": 4.46
+      "count": 51,
+      "avg_rating": 4.47
     },
     {
       "date": "2026-11-13",
-      "count": 62,
-      "avg_rating": 4.23
+      "count": 63,
+      "avg_rating": 4.24
     },
     {
       "date": "2026-11-14",
-      "count": 43,
-      "avg_rating": 4.4
+      "count": 44,
+      "avg_rating": 4.34
     },
     {
       "date": "2026-11-15",
@@ -101,18 +101,18 @@
     },
     {
       "date": "2026-11-16",
-      "count": 31,
-      "avg_rating": 4.58
+      "count": 34,
+      "avg_rating": 4.62
     },
     {
       "date": "2026-11-17",
-      "count": 56,
-      "avg_rating": 4.23
+      "count": 59,
+      "avg_rating": 4.27
     },
     {
       "date": "2026-11-18",
-      "count": 61,
-      "avg_rating": 4.51
+      "count": 62,
+      "avg_rating": 4.52
     },
     {
       "date": "2026-11-19",
@@ -121,12 +121,12 @@
     },
     {
       "date": "2026-11-20",
-      "count": 49,
-      "avg_rating": 4.61
+      "count": 51,
+      "avg_rating": 4.63
     },
     {
       "date": "2026-11-21",
-      "count": 40,
+      "count": 42,
       "avg_rating": 4.55
     },
     {
@@ -136,8 +136,8 @@
     },
     {
       "date": "2026-11-23",
-      "count": 36,
-      "avg_rating": 4.22
+      "count": 37,
+      "avg_rating": 4.24
     },
     {
       "date": "2026-11-24",
@@ -146,8 +146,8 @@
     },
     {
       "date": "2026-11-25",
-      "count": 39,
-      "avg_rating": 4.64
+      "count": 41,
+      "avg_rating": 4.56
     },
     {
       "date": "2026-11-26",
@@ -166,13 +166,13 @@
     },
     {
       "date": "2026-11-29",
-      "count": 33,
-      "avg_rating": 4.55
+      "count": 34,
+      "avg_rating": 4.5
     },
     {
       "date": "2026-11-30",
-      "count": 43,
-      "avg_rating": 4.33
+      "count": 44,
+      "avg_rating": 4.27
     }
   ],
   "review_path_distribution": {
@@ -185,6 +185,6 @@
     "PC(상품상세)": 3,
     "PC(팝업)": 2,
     "스마트스토어": 252,
-    "쿠팡": 89
+    "쿠팡": 123
   }
 }

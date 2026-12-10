@@ -5,23 +5,23 @@
       "name": "목 마사지 베개 V2",
       "raw_name": "★영옥할머니 PICK★ 최저가 비밀링크",
       "price": 99000,
-      "review_count": 766,
+      "review_count": 763,
       "avg_rating": 4.35,
       "rating_distribution": {
-        "1": 41,
+        "1": 40,
         "2": 24,
         "3": 76,
-        "4": 113,
-        "5": 512
+        "4": 112,
+        "5": 511
       },
-      "photo_count": 0,
+      "photo_count": 326,
       "sentiment": {
         "positive": 509,
-        "neutral": 136,
+        "neutral": 133,
         "negative": 121
       },
-      "positive_rate": 66.45,
-      "negative_rate": 15.8,
+      "positive_rate": 66.71,
+      "negative_rate": 15.86,
       "prev_review_count": 630,
       "prev_avg_rating": 4.26,
       "top_reviews": [
@@ -376,16 +376,16 @@
           "date": "2026-11-11"
         },
         {
-          "review_id": "122618",
-          "text": "각종 영상들이나 홈피에서 극찬을 해서 설레는 마음으로 기대를 하며 목과 허리셑트상품을 주문했습니다. 먼저 배송은 원하는 장소에 안둔거에 대해 기분은 안좋았쓰며 허리하는건 리모컨액정이 보호필름도 없고 작은 스크래치가 있써 반품정도는 아닌거같아 기분만 상하고 성능은 특이사항은 없고 전원버튼의 좌,우기능은 되는지도 못느끼겠고 오르고 내리는 기능도 별 효과는 기대할순없고 특히 충전은 화이트 깜박임과 점등이 설명이 먼 차이인지 모르겠고 목은 기능이 단조로우면 안보이는 버튼을 눌러야하는데 어르신분들이 사용하기엔 불편합니다. 더욱 기분상하는건 ",
-          "rating": 1,
-          "date": "2026-11-10"
-        },
-        {
           "review_id": "122582",
           "text": "일자목 거북목으로 통증에 시달려서 기대를했는데 전혀 도움 안되네요\n맛사지가되는 느낌도 별로 없고 도움안되네요\n다른사람들 리뷰보고 구입했었는데 돈이 아깝네요",
           "rating": 1,
           "date": "2026-11-09"
+        },
+        {
+          "review_id": "122532",
+          "text": "10월26일 받아서 사용하는데 목세우는거 고장나고 온열도 고장이고\nAs나 반품방법도 잘안나오고 왜이리 후졌을까요",
+          "rating": 1,
+          "date": "2026-11-08"
         }
       ]
     },
@@ -394,23 +394,23 @@
       "name": "팔꿈치 마사지기",
       "raw_name": "프리미엄 엘보케어 팔꿈치 마사지기",
       "price": 159000,
-      "review_count": 186,
-      "avg_rating": 4.61,
+      "review_count": 220,
+      "avg_rating": 4.54,
       "rating_distribution": {
-        "1": 5,
-        "2": 3,
-        "3": 9,
-        "4": 25,
-        "5": 144
+        "1": 9,
+        "2": 5,
+        "3": 12,
+        "4": 26,
+        "5": 168
       },
-      "photo_count": 0,
+      "photo_count": 106,
       "sentiment": {
-        "positive": 139,
-        "neutral": 29,
-        "negative": 18
+        "positive": 164,
+        "neutral": 32,
+        "negative": 24
       },
-      "positive_rate": 74.73,
-      "negative_rate": 9.68,
+      "positive_rate": 74.55,
+      "negative_rate": 10.91,
       "prev_review_count": 176,
       "prev_avg_rating": 4.5,
       "top_reviews": [
@@ -603,6 +603,12 @@
           "date": "2026-11-30"
         },
         {
+          "review_id": "cp_wd1d74250094b54",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 1,
+          "date": "2026-11-25"
+        },
+        {
           "review_id": "123118",
           "text": "연장벨트 소진으로 본품만 왔습니다~! 근데 연장벨트를 입고후 보내준다고 하는데 연장벨트 입고시일이 1개월 이상 걸린다고 하네요 기본 본품으로는 길이가 짧아서 맛사지기를 쓰지못하고 있습니다 그리고 남여공용이인걸 아는데 연장벨트 없이는 일반남자는 사용이 안됩니다 길이가 짧아서",
           "rating": 1,
@@ -621,10 +627,34 @@
           "date": "2026-11-11"
         },
         {
+          "review_id": "cp_wdc922c02a994e8",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 1,
+          "date": "2026-11-11"
+        },
+        {
           "review_id": "122533",
           "text": "받자마자 작동이 안되네요~~~지지직 소리가 나면서 주므르는것 밖에 안됩니다ㅠㅠ",
           "rating": 1,
           "date": "2026-11-08"
+        },
+        {
+          "review_id": "cp_w115a7afceb7216",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 1,
+          "date": "2026-11-06"
+        },
+        {
+          "review_id": "cp_w70be6ef3fbe4bb",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 1,
+          "date": "2026-11-02"
+        },
+        {
+          "review_id": "cp_w521ab69ea053a6",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 2,
+          "date": "2026-11-30"
         },
         {
           "review_id": "123253",
@@ -637,6 +667,12 @@
           "text": "여기저기 다른 가격의 링크사이트.\n취소도 안되고 배송부터하는 발빠름.. \n사고나서 알면 호구된기분",
           "rating": 2,
           "date": "2026-11-18"
+        },
+        {
+          "review_id": "cp_w0e65d4a2e9a0d2",
+          "text": "별점만 남기고 별도 리뷰작성하지 않음",
+          "rating": 2,
+          "date": "2026-11-14"
         },
         {
           "review_id": "122581",
@@ -660,14 +696,14 @@
         "4": 29,
         "5": 81
       },
-      "photo_count": 0,
+      "photo_count": 41,
       "sentiment": {
-        "positive": 81,
-        "neutral": 31,
-        "negative": 20
+        "positive": 90,
+        "neutral": 21,
+        "negative": 21
       },
-      "positive_rate": 61.36,
-      "negative_rate": 15.15,
+      "positive_rate": 68.18,
+      "negative_rate": 15.91,
       "prev_review_count": 155,
       "prev_avg_rating": 4.21,
       "top_reviews": [
@@ -932,23 +968,23 @@
       "name": "발편한케어 V1",
       "raw_name": "발편한케어 프리미엄 고주파 발 마사지기",
       "price": 99000,
-      "review_count": 70,
-      "avg_rating": 4.59,
+      "review_count": 62,
+      "avg_rating": 4.61,
       "rating_distribution": {
-        "1": 3,
+        "1": 2,
         "2": 2,
         "3": 1,
-        "4": 9,
-        "5": 55
+        "4": 8,
+        "5": 49
       },
-      "photo_count": 1,
+      "photo_count": 28,
       "sentiment": {
-        "positive": 47,
-        "neutral": 16,
-        "negative": 7
+        "positive": 49,
+        "neutral": 5,
+        "negative": 8
       },
-      "positive_rate": 67.14,
-      "negative_rate": 10.0,
+      "positive_rate": 79.03,
+      "negative_rate": 12.9,
       "prev_review_count": 96,
       "prev_avg_rating": 4.53,
       "top_reviews": [
@@ -957,12 +993,6 @@
           "text": "정말 좋아요\n사용 해보시면 알꺼에요~",
           "rating": 5,
           "date": "2026-11-30"
-        },
-        {
-          "review_id": "123353",
-          "text": "광고 보고 주문했는데 평소보다 잠자리가 편안하니 좋아요",
-          "rating": 5,
-          "date": "2026-11-29"
         },
         {
           "review_id": "123356",
@@ -1021,12 +1051,6 @@
         {
           "review_id": "123122",
           "text": "족저근막염 있는데 정말 편해오",
-          "rating": 5,
-          "date": "2026-11-23"
-        },
-        {
-          "review_id": "123133",
-          "text": "초5 아이가 잘 사용합니다. 마사지 강도가 강하지 않아서 아이도 편하게 잘 쓰고 있습니다.",
           "rating": 5,
           "date": "2026-11-23"
         },
@@ -1131,15 +1155,21 @@
           "text": "한 달 매일 저녁 쓰니 발이 가볍고 붓기가 덜해졌어요. 부드럽게 자극돼서 잠들기 전 사용하기 좋습니다.",
           "rating": 5,
           "date": "2026-11-13"
+        },
+        {
+          "review_id": "122729",
+          "text": "너무 잘 사용하고있습니다.\n매우 만족합니다.",
+          "rating": 5,
+          "date": "2026-11-12"
+        },
+        {
+          "review_id": "ss_5105051034",
+          "text": "혹시나하고 구매했는데\n넘 시원하고 좋아요.\n족저근막 진단받아서 열심히 사용해보려구요",
+          "rating": 5,
+          "date": "2026-11-12"
         }
       ],
       "bottom_reviews": [
-        {
-          "review_id": "123285",
-          "text": "최악이야 반품할거야 연예인들 거짓광고",
-          "rating": 1,
-          "date": "2026-11-27"
-        },
         {
           "review_id": "122753",
           "text": "두번째 구매인데 지난번 퀄리티와 다르네요...",
@@ -1180,7 +1210,7 @@
         "4": 5,
         "5": 50
       },
-      "photo_count": 0,
+      "photo_count": 24,
       "sentiment": {
         "positive": 47,
         "neutral": 10,
@@ -1413,14 +1443,14 @@
         "4": 8,
         "5": 24
       },
-      "photo_count": 0,
+      "photo_count": 9,
       "sentiment": {
-        "positive": 16,
-        "neutral": 17,
-        "negative": 3
+        "positive": 31,
+        "neutral": 1,
+        "negative": 4
       },
-      "positive_rate": 44.44,
-      "negative_rate": 8.33,
+      "positive_rate": 86.11,
+      "negative_rate": 11.11,
       "prev_review_count": 24,
       "prev_avg_rating": 4.08,
       "top_reviews": [
@@ -1646,13 +1676,13 @@
         "4": 4,
         "5": 18
       },
-      "photo_count": 0,
+      "photo_count": 17,
       "sentiment": {
-        "positive": 21,
-        "neutral": 1,
+        "positive": 22,
+        "neutral": 0,
         "negative": 0
       },
-      "positive_rate": 95.45,
+      "positive_rate": 100.0,
       "negative_rate": 0.0,
       "prev_review_count": 40,
       "prev_avg_rating": 4.78,
@@ -1806,14 +1836,14 @@
         "4": 1,
         "5": 14
       },
-      "photo_count": 0,
+      "photo_count": 6,
       "sentiment": {
         "positive": 13,
-        "neutral": 4,
+        "neutral": 2,
         "negative": 2
       },
-      "positive_rate": 68.42,
-      "negative_rate": 10.53,
+      "positive_rate": 76.47,
+      "negative_rate": 11.76,
       "prev_review_count": 16,
       "prev_avg_rating": 4.5,
       "top_reviews": [
@@ -1949,13 +1979,13 @@
         "4": 3,
         "5": 14
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
-        "positive": 10,
-        "neutral": 6,
+        "positive": 16,
+        "neutral": 0,
         "negative": 1
       },
-      "positive_rate": 58.82,
+      "positive_rate": 94.12,
       "negative_rate": 5.88,
       "prev_review_count": 14,
       "prev_avg_rating": 4.71,
@@ -2081,12 +2111,12 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 4,
-        "neutral": 9,
-        "negative": 3
+        "positive": 10,
+        "neutral": 2,
+        "negative": 4
       },
-      "positive_rate": 25.0,
-      "negative_rate": 18.75,
+      "positive_rate": 62.5,
+      "negative_rate": 25.0,
       "prev_review_count": 22,
       "prev_avg_rating": 4.5,
       "top_reviews": [
@@ -2222,14 +2252,14 @@
         "4": 1,
         "5": 11
       },
-      "photo_count": 0,
+      "photo_count": 5,
       "sentiment": {
-        "positive": 6,
-        "neutral": 7,
-        "negative": 1
+        "positive": 10,
+        "neutral": 2,
+        "negative": 2
       },
-      "positive_rate": 42.86,
-      "negative_rate": 7.14,
+      "positive_rate": 71.43,
+      "negative_rate": 14.29,
       "prev_review_count": 8,
       "prev_avg_rating": 4.5,
       "top_reviews": [
@@ -2347,13 +2377,13 @@
         "4": 3,
         "5": 6
       },
-      "photo_count": 0,
+      "photo_count": 2,
       "sentiment": {
-        "positive": 6,
-        "neutral": 6,
+        "positive": 9,
+        "neutral": 3,
         "negative": 0
       },
-      "positive_rate": 50.0,
+      "positive_rate": 75.0,
       "negative_rate": 0.0,
       "prev_review_count": 6,
       "prev_avg_rating": 4.67,
@@ -2466,13 +2496,13 @@
         "4": 4,
         "5": 6
       },
-      "photo_count": 0,
+      "photo_count": 6,
       "sentiment": {
-        "positive": 8,
+        "positive": 9,
         "neutral": 1,
         "negative": 0
       },
-      "positive_rate": 88.89,
+      "positive_rate": 90.0,
       "negative_rate": 0.0,
       "prev_review_count": 18,
       "prev_avg_rating": 4.28,
@@ -2554,13 +2584,13 @@
         "4": 1,
         "5": 6
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
-        "positive": 2,
-        "neutral": 6,
+        "positive": 7,
+        "neutral": 1,
         "negative": 1
       },
-      "positive_rate": 22.22,
+      "positive_rate": 77.78,
       "negative_rate": 11.11,
       "prev_review_count": 20,
       "prev_avg_rating": 4.3,
@@ -2649,7 +2679,7 @@
         "4": 1,
         "5": 1
       },
-      "photo_count": 0,
+      "photo_count": 2,
       "sentiment": {
         "positive": 1,
         "neutral": 1,
@@ -2738,7 +2768,7 @@
         "4": 2,
         "5": 4
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
         "positive": 5,
         "neutral": 1,
@@ -2802,13 +2832,13 @@
         "4": 0,
         "5": 5
       },
-      "photo_count": 0,
+      "photo_count": 2,
       "sentiment": {
-        "positive": 3,
-        "neutral": 2,
+        "positive": 5,
+        "neutral": 0,
         "negative": 0
       },
-      "positive_rate": 60.0,
+      "positive_rate": 100.0,
       "negative_rate": 0.0,
       "prev_review_count": 1,
       "prev_avg_rating": 5.0,
@@ -2964,7 +2994,7 @@
         "4": 0,
         "5": 4
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 3,
         "neutral": 1,
@@ -3016,7 +3046,7 @@
         "4": 0,
         "5": 3
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 2,
         "neutral": 1,
@@ -3142,7 +3172,7 @@
         "4": 0,
         "5": 2
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 2,
         "neutral": 0,
@@ -3184,11 +3214,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 0,
-        "neutral": 1,
+        "positive": 1,
+        "neutral": 0,
         "negative": 1
       },
-      "positive_rate": 0.0,
+      "positive_rate": 50.0,
       "negative_rate": 50.0,
       "prev_review_count": 3,
       "prev_avg_rating": 3.33,
@@ -3299,11 +3329,11 @@
       },
       "photo_count": 0,
       "sentiment": {
-        "positive": 0,
-        "neutral": 1,
+        "positive": 1,
+        "neutral": 0,
         "negative": 0
       },
-      "positive_rate": 0.0,
+      "positive_rate": 100.0,
       "negative_rate": 0.0,
       "prev_review_count": null,
       "prev_avg_rating": null,

@@ -14,7 +14,7 @@
         "4": 85,
         "5": 368
       },
-      "photo_count": 0,
+      "photo_count": 259,
       "sentiment": {
         "positive": 366,
         "neutral": 100,
@@ -403,7 +403,7 @@
         "4": 28,
         "5": 161
       },
-      "photo_count": 0,
+      "photo_count": 113,
       "sentiment": {
         "positive": 146,
         "neutral": 47,
@@ -660,7 +660,7 @@
         "4": 31,
         "5": 157
       },
-      "photo_count": 1,
+      "photo_count": 61,
       "sentiment": {
         "positive": 164,
         "neutral": 29,
@@ -887,7 +887,7 @@
         "4": 12,
         "5": 106
       },
-      "photo_count": 0,
+      "photo_count": 56,
       "sentiment": {
         "positive": 97,
         "neutral": 20,
@@ -1114,7 +1114,7 @@
         "4": 31,
         "5": 65
       },
-      "photo_count": 0,
+      "photo_count": 40,
       "sentiment": {
         "positive": 75,
         "neutral": 21,
@@ -1419,7 +1419,7 @@
         "4": 4,
         "5": 20
       },
-      "photo_count": 0,
+      "photo_count": 5,
       "sentiment": {
         "positive": 21,
         "neutral": 5,
@@ -1646,7 +1646,7 @@
         "4": 3,
         "5": 23
       },
-      "photo_count": 0,
+      "photo_count": 12,
       "sentiment": {
         "positive": 23,
         "neutral": 6,
@@ -1867,7 +1867,7 @@
         "4": 3,
         "5": 18
       },
-      "photo_count": 0,
+      "photo_count": 10,
       "sentiment": {
         "positive": 19,
         "neutral": 3,
@@ -2076,7 +2076,7 @@
         "4": 5,
         "5": 14
       },
-      "photo_count": 0,
+      "photo_count": 13,
       "sentiment": {
         "positive": 14,
         "neutral": 4,
@@ -2243,7 +2243,7 @@
         "4": 1,
         "5": 15
       },
-      "photo_count": 0,
+      "photo_count": 9,
       "sentiment": {
         "positive": 14,
         "neutral": 2,
@@ -2404,7 +2404,7 @@
         "4": 1,
         "5": 16
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
         "positive": 13,
         "neutral": 5,
@@ -2475,7 +2475,7 @@
         "4": 2,
         "5": 14
       },
-      "photo_count": 0,
+      "photo_count": 9,
       "sentiment": {
         "positive": 14,
         "neutral": 2,
@@ -2624,7 +2624,7 @@
         "4": 1,
         "5": 12
       },
-      "photo_count": 0,
+      "photo_count": 2,
       "sentiment": {
         "positive": 12,
         "neutral": 1,
@@ -2779,7 +2779,7 @@
         "4": 1,
         "5": 12
       },
-      "photo_count": 0,
+      "photo_count": 7,
       "sentiment": {
         "positive": 12,
         "neutral": 0,
@@ -2898,7 +2898,7 @@
         "4": 0,
         "5": 11
       },
-      "photo_count": 0,
+      "photo_count": 7,
       "sentiment": {
         "positive": 7,
         "neutral": 5,
@@ -3100,7 +3100,7 @@
         "4": 1,
         "5": 8
       },
-      "photo_count": 0,
+      "photo_count": 3,
       "sentiment": {
         "positive": 8,
         "neutral": 1,
@@ -3182,7 +3182,7 @@
         "4": 1,
         "5": 4
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
         "positive": 5,
         "neutral": 1,
@@ -3253,7 +3253,7 @@
         "4": 3,
         "5": 2
       },
-      "photo_count": 0,
+      "photo_count": 3,
       "sentiment": {
         "positive": 3,
         "neutral": 1,
@@ -3311,7 +3311,7 @@
         "4": 2,
         "5": 3
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
         "positive": 3,
         "neutral": 1,
@@ -3369,7 +3369,7 @@
         "4": 0,
         "5": 3
       },
-      "photo_count": 0,
+      "photo_count": 4,
       "sentiment": {
         "positive": 3,
         "neutral": 0,
@@ -3428,7 +3428,7 @@
         "4": 0,
         "5": 2
       },
-      "photo_count": 0,
+      "photo_count": 2,
       "sentiment": {
         "positive": 2,
         "neutral": 0,
@@ -3468,7 +3468,7 @@
         "4": 0,
         "5": 2
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 1,
         "neutral": 1,
@@ -3508,7 +3508,7 @@
         "4": 0,
         "5": 1
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 1,
         "neutral": 0,
@@ -3542,7 +3542,7 @@
         "4": 0,
         "5": 1
       },
-      "photo_count": 0,
+      "photo_count": 1,
       "sentiment": {
         "positive": 1,
         "neutral": 0,
