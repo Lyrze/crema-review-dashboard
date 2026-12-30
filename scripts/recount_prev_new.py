@@ -4,6 +4,7 @@
 → 이번 달 신규 이름 키워드(전월 목록에 없는 것)를 전월 본문 리뷰에 적용해 건수를 센다. 전월 파일은 건드리지 않고
   docs/data/{브랜드}/{월}/prev_recount.json 에 저장 → 대시보드 '전월 대비 신규·급증'이 이 값을 우선 사용.
 진행분은 prev_recount.progress.json 에 저장돼 한도로 끊겨도 이어받는다(exit 3).
+대상 키워드가 바뀌면(채널 병합 등) 진행분을 버리고 다시 센다. 전월 데이터가 없는 첫 달은 할 일이 없어 exit 0.
 사용: python scripts/recount_prev_new.py --brand 슬룸 --month 2026-11
 """
 import argparse
@@ -43,6 +44,9 @@ def main():
 
     base = ROOT / "docs" / "data" / args.brand
     cur_d, prev_d = base / args.month, base / prev_month(args.month)
+    if not prev_d.is_dir():
+        eprint(f"  [SKIP] 전월({prev_month(args.month)}) 데이터 없음 — 재집계할 것이 없습니다.")
+        return
     ck = json.loads((cur_d / "keywords.json").read_text(encoding="utf-8"))["by_intent"]
     pk = json.loads((prev_d / "keywords.json").read_text(encoding="utf-8"))["by_intent"]
     cur_rv = json.loads((cur_d / "reviews.json").read_text(encoding="utf-8"))["reviews"]
@@ -62,18 +66,22 @@ def main():
     texts = [(rid, r) for rid, r in prev_rv.items()
              if (r.get("text") or "").strip() and STARONLY not in (r.get("text") or "")]
     ppath = cur_d / "prev_recount.progress.json"
-    prog = json.loads(ppath.read_text(encoding="utf-8")) if ppath.is_file() else {"done": {}}
-    todo = [(rid, r) for rid, r in texts if rid not in prog["done"]]
+    prog = json.loads(ppath.read_text(encoding="utf-8")) if ppath.is_file() else {}
+    # 이전 진행분은 그때의 대상 키워드로만 물은 결과 — 대상이 바뀌면 새 키워드가 0건(=거짓 신규)이 되므로 버린다
+    if prog.get("targets") != sorted(targets):
+        prog = {"targets": sorted(targets), "done": {}}
+    todo = [(rid, r) for rid, r in texts if rid not in prog["done"]] if targets else []
     eprint(f"  전월 본문 리뷰 {len(texts)}건 (남음 {len(todo)}건)")
 
     kw_txt = "\n".join(f"[{POL_KO[p]}] {w} — 예: " + " | ".join(s) for w, (p, s) in targets.items())
     an = ClaudeAnalyzer(model=args.model)
     if todo and not an.health_check():
         err = str(getattr(an, "last_error", "") or "")
+        eprint(f"[STOP] Claude 응답 없음 — {err[:200]}")
         sys.exit(3 if is_quota(err) else 2)
     fails = 0
-    for i in range(0, len(todo), args.batch):
-        batch = todo[i:i + args.batch]
+    batches = [todo[i:i + args.batch] for i in range(0, len(todo), args.batch)]
+    for batch in batches:
         rv_txt = "\n".join(f"<{rid}> (★{r.get('rating')}) {str(r.get('text'))[:400]}" for rid, r in batch)
         prompt = ("아래 리뷰가 [키워드 목록]의 키워드가 말하는 내용을 언급하면(짧거나 다른 표현이어도 같은 뜻이면) 모두 배정하라. "
                   "이번 달 키워드 배정과 같은 넓이의 기준이다. 전혀 무관하거나 반대 의미(예: 칭찬 키워드인데 불만)면 배정하지 마라. "
@@ -89,18 +97,19 @@ def main():
         except Exception as e:  # noqa: BLE001
             if is_quota(e) or getattr(an.client, "_quota_seen", False):
                 ppath.write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
-                eprint(f"[STOP] 한도 소진 — 진행분 저장 ({len(prog['done'])}건). {str(e)[:120]}")
+                eprint(f"[STOP] 한도 소진 — 진행분 저장 ({len(prog['done'])}건). {str(e)[:200]}")
                 sys.exit(3)
             fails += 1
             eprint(f"   [ERR] {str(e)[:120]}")
             if fails >= 3:
                 sys.exit(2)
+            batches.append(batch)   # 뒤에서 재시도 — 빠뜨린 채 끝내면 전월 건수가 모자라 거짓 신규가 된다
             continue
         fails = 0
         for rid, _ in batch:
             prog["done"][rid] = [w for w in (res.get(rid) or res.get(str(rid)) or []) if w in targets]
         ppath.write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
-        eprint(f"   {min(i + args.batch, len(todo))}/{len(todo)}")
+        eprint(f"   {len(prog['done'])}/{len(texts)}")
 
     counts = {w: {"type": p, "count": 0, "ids": []} for w, (p, _) in targets.items()}
     for rid, ws in prog["done"].items():

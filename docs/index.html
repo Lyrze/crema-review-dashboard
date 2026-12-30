@@ -3523,7 +3523,9 @@ function renderNewKeywords(){
   // 이번 달에 이름이 새로 생긴 키워드는 전월 본문 리뷰에 재적용한 건수(prev_recount.json)를 전월 값으로 쓴다
   var recountP=fetchJSON('data/'+encodeURIComponent(brand)+'/'+STATE.month+'/prev_recount.json').catch(function(){return null;});
   // 주제 묶음(keyword_themes.json): 월마다 쪼개는 단위가 다른 키워드를 같은 주제로 합쳐 비교한다
-  var themesP=fetchJSON('data/'+encodeURIComponent(brand)+'/keyword_themes.json').catch(function(){return null;});
+  // 월별 파일 우선, 없는 달(2026-11 이전)은 공용 파일 — 새 달 처리로 지난달 화면이 바뀌지 않게 한다
+  var themesP=fetchJSON('data/'+encodeURIComponent(brand)+'/'+STATE.month+'/keyword_themes.json')
+    .catch(function(){return fetchJSON('data/'+encodeURIComponent(brand)+'/keyword_themes.json');}).catch(function(){return null;});
   // 상품 필터 시 전월 리뷰의 상품 정보가 필요
   var prevRvP=STATE.productFocus ? fetchJSON(base+'/reviews.json').catch(function(){return null;}) : Promise.resolve(null);
   Promise.all([fetchJSON(base+'/keywords.json'), recountP, themesP, prevRvP]).then(function(rs){

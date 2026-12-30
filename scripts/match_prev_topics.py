@@ -2,7 +2,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 recount_prev_new.py 가 만든 prev_recount.json 의 각 키워드에 대해, 같은 유형(칭찬/불만/개선)의 전월 키워드 중
 '같은 고객 반응'을 가리키는 것을 AI 가 고르게 하고, 전월 건수 = (재집계 리뷰 ∪ 매칭된 전월 키워드 리뷰)의 합집합 건수로 갱신한다.
-전월 keywords.json 은 수정하지 않는다.
+전월 keywords.json 은 수정하지 않는다. 전월 데이터가 없는 첫 달은 할 일이 없어 exit 0. 한도 소진은 exit 3.
 사용: python scripts/match_prev_topics.py --brand 슬룸 --month 2026-11
 """
 import argparse
@@ -16,6 +16,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from recount_prev_new import prev_month  # noqa: E402
 POL_KO = {"praise": "칭찬", "complaint": "불만", "improvement": "개선요청"}
 
 
@@ -35,9 +36,12 @@ def main():
     ap.add_argument("--month", required=True)
     ap.add_argument("--model", default="sonnet")
     args = ap.parse_args()
-    from claude_engine import ClaudeAnalyzer, extract_json_from_response  # noqa: E402
+    from claude_engine import ClaudeAnalyzer, is_quota, extract_json_from_response  # noqa: E402
 
     cur_d = ROOT / "docs" / "data" / args.brand / args.month
+    if not (cur_d.parent / prev_month(args.month)).is_dir():
+        eprint(f"  [SKIP] 전월({prev_month(args.month)}) 데이터 없음 — 대조할 것이 없습니다.")
+        return
     rc = json.loads((cur_d / "prev_recount.json").read_text(encoding="utf-8"))
     prev_d = ROOT / "docs" / "data" / args.brand / rc["prev_month"]
     pk = json.loads((prev_d / "keywords.json").read_text(encoding="utf-8"))["by_intent"]
@@ -61,8 +65,15 @@ def main():
                   "- 전월 키워드 이름은 목록 글자 그대로만 써라.\n\n"
                   f"[이번 달 키워드]\n{cur_txt}\n\n[전월 키워드]\n{prev_txt}\n\n"
                   'JSON 객체로만 출력: {"이번달키워드": ["전월키워드", ...], ...}')
-        raw = an.client.generate(model=an.model, prompt=prompt,
-                                 system="당신은 한국어 리뷰 VOC 분류 전문가입니다. JSON으로만 답하세요.", temperature=0.0)
+        try:
+            raw = an.client.generate(model=an.model, prompt=prompt,
+                                     system="당신은 한국어 리뷰 VOC 분류 전문가입니다. JSON으로만 답하세요.", temperature=0.0)
+        except Exception as e:  # noqa: BLE001
+            if is_quota(e):
+                eprint(f"[STOP] 한도 소진 — 재실행 시 이어집니다. ({str(e)[:200]})")
+                sys.exit(3)
+            eprint(f"[ERROR] {str(e)[:200]}")
+            sys.exit(2)
         res = extract_json_from_response(raw)
         if not isinstance(res, dict):
             eprint(f"[ERR] {pol}: JSON 아님")

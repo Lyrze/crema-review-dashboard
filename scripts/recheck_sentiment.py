@@ -6,6 +6,9 @@
 대상(의심 모집단): 기본 = ★4~5인데 sentiment='negative' (오판이 몰린 구간).
   --include-pos3 지정 시 ★3인데 sentiment='positive' 도 포함.
 
+별점만 남긴 리뷰(본문 없음 / 쿠팡 "별점만 남기고…" 문구)는 AI 대상이 아니다 — 판정할 내용이 없어
+전부 중립이 되므로 별점 기준(★4~5 긍정 · ★3 중립 · ★1~2 부정)으로 확정한다.
+
 교정 반영: reviews.json sentiment 갱신 → products.json / summary.json 의
   긍정률·부정률·감성 카운트 재계산 (감성 외 필드·키워드 분류는 불변).
 
@@ -30,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_engine import ClaudeClient  # noqa: E402
 from classify_unclassified import is_quota  # noqa: E402
+from convert_coupang import STARONLY_TEXT, star_sentiment  # noqa: E402
 
 LABELS = {"긍정": "positive", "부정": "negative", "중립": "neutral"}
 
@@ -38,12 +42,18 @@ def eprint(*a, **k):
     print(*a, file=sys.stderr, flush=True, **k)
 
 
+def is_staronly(r):
+    return (r.get("text") or "").strip() in ("", STARONLY_TEXT)
+
+
 def suspects(reviews, include_pos3, full=False):
     # full=True → 별점·라벨 무관 전건 재판정 (본문 있는 리뷰 전부)
     if full:
-        return [rid for rid, r in reviews.items() if (r.get("text") or "").strip()]
+        return [rid for rid, r in reviews.items() if not is_staronly(r)]
     out = []
     for rid, r in reviews.items():
+        if is_staronly(r):
+            continue
         rt = r.get("rating") or 0
         s = r.get("sentiment")
         if rt >= 4 and s == "negative":
@@ -105,6 +115,9 @@ def recheck_month(brand, month, cli, include_pos3, full=False):
         return 0
     done = set(prog.get("done_ids", []))
     fixes = prog.get("fixes", {})   # rid -> new_sentiment(kr internal english)
+    # 별점만 리뷰는 별점 기준으로 확정(이전 진행분에 남은 AI 판정도 덮어씀)
+    fixes.update({rid: star_sentiment(r.get("rating") or None)
+                  for rid, r in reviews.items() if is_staronly(r)})
 
     ids = [x for x in suspects(reviews, include_pos3, full=full) if x not in done]
     eprint(f"  {month}: 의심 {len(ids)+len(done)}건 · 남은 {len(ids)}건 (이미 {len(done)})")

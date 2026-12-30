@@ -177,6 +177,7 @@ reclass_run.log
 **/.reclassify_full_progress.json
 **/.pvoc_intent_progress.json
 **/.pvoc_reverify_progress.json
+**/prev_recount.progress.json
 **/*.bak_purge
 **/*.bak2
 

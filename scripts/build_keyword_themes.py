@@ -2,10 +2,12 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 키워드는 매달 AI 발굴로 이름·쪼개는 단위가 달라진다(예: '통증 완화 효과' 한 덩어리 ↔ '목/어깨·엘보·발 통증 완화').
 대시보드의 '전월 대비 신규·급증'이 키워드 단위로 비교하면 분류가 바뀐 것까지 급증으로 읽히므로,
-전 기간 키워드 이름을 유형(칭찬/불만/개선)별로 AI에게 보여 같은 주제끼리 묶고 docs/data/{브랜드}/keyword_themes.json 에 저장한다.
+그 달까지의 키워드 이름을 유형(칭찬/불만/개선)별로 AI에게 보여 같은 주제끼리 묶고 docs/data/{브랜드}/{월}/keyword_themes.json 에 저장한다.
+월별 파일이라 새 달을 처리해도 지난달 화면은 바뀌지 않는다. 월별 파일이 없는 달(2026-11 이전)은 대시보드가
+공용 docs/data/{브랜드}/keyword_themes.json 을 쓴다(이 스크립트는 공용 파일을 고치지 않는다).
 묶이지 않은 키워드는 파일에 없고, 대시보드는 그 키워드를 '자기 이름의 주제'로 취급한다.
-새 달을 처리한 뒤 다시 실행하면 새 키워드가 반영된다(이전 묶음은 입력으로 함께 줘 이름을 유지).
-사용: python scripts/build_keyword_themes.py --brand 슬룸
+이전 묶음(그 달 파일 → 가장 가까운 앞 달 파일 → 공용 파일)을 입력으로 함께 줘 주제 이름을 유지한다. 한도 소진은 exit 3.
+사용: python scripts/build_keyword_themes.py --brand 슬룸 --month 2026-12
 """
 import argparse
 import json
@@ -28,15 +30,20 @@ def eprint(*a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--brand", required=True)
+    ap.add_argument("--month", required=True)
     ap.add_argument("--model", default="sonnet")
     args = ap.parse_args()
-    from claude_engine import ClaudeAnalyzer, extract_json_from_response  # noqa: E402
+    from claude_engine import ClaudeAnalyzer, is_quota, extract_json_from_response  # noqa: E402
 
     base = ROOT / "docs" / "data" / args.brand
-    out_p = base / "keyword_themes.json"
-    old = json.loads(out_p.read_text(encoding="utf-8")) if out_p.is_file() else {}
+    out_p = base / args.month / "keyword_themes.json"
+    prev_files = [p for p in sorted(base.glob("*/keyword_themes.json"), reverse=True) if p.parent.name <= args.month]
+    old_p = (prev_files + [base / "keyword_themes.json"])[0]
+    old = json.loads(old_p.read_text(encoding="utf-8")) if old_p.is_file() else {}
     names = {p: {} for p in POL_KO}
     for kp in sorted(base.glob("*/keywords.json")):
+        if kp.parent.name > args.month:
+            continue
         bi = json.loads(kp.read_text(encoding="utf-8")).get("by_intent", {})
         for p in POL_KO:
             for k in bi.get(p, []):
@@ -44,6 +51,9 @@ def main():
     an = ClaudeAnalyzer(model=args.model)
     result = {}
     for p in POL_KO:
+        if not names[p]:
+            result[p] = {}
+            continue
         lst = "\n".join(f"- {w} ({c})" for w, c in sorted(names[p].items(), key=lambda x: -x[1]))
         prev = old.get(p) or {}
         prev_txt = "\n".join(f"- {t}: {', '.join(ws)}" for t, ws in prev.items()) or "(없음)"
@@ -57,8 +67,15 @@ def main():
                   "- 이전 묶음이 있으면 주제 이름과 구성을 가능한 한 유지하고 새 키워드만 추가·재배치하라.\n\n"
                   f"[이전 묶음]\n{prev_txt}\n\n[키워드(총건수)]\n{lst}\n\n"
                   'JSON 객체로만 출력: {"주제이름": ["키워드", ...], ...}')
-        raw = an.client.generate(model=an.model, prompt=prompt,
-                                 system="당신은 한국어 리뷰 VOC 분류 전문가입니다. JSON으로만 답하세요.", temperature=0.0)
+        try:
+            raw = an.client.generate(model=an.model, prompt=prompt,
+                                     system="당신은 한국어 리뷰 VOC 분류 전문가입니다. JSON으로만 답하세요.", temperature=0.0)
+        except Exception as e:  # noqa: BLE001
+            if is_quota(e):
+                eprint(f"[STOP] 한도 소진 — 재실행 시 이어집니다. ({str(e)[:200]})")
+                sys.exit(3)
+            eprint(f"[ERROR] {str(e)[:200]}")
+            sys.exit(2)
         res = extract_json_from_response(raw)
         if not isinstance(res, dict):
             eprint(f"[ERR] {p}: JSON 아님")

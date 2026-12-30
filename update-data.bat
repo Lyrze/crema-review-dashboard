@@ -142,6 +142,23 @@ echo  [4.46/5] 구매경험 VOC / 제품경험 토픽 분류 중 - 전체 리뷰
 python scripts\quota_retry.py -- python scripts\classify_topics.py --brand "!BRAND!" --month "!MONTH!" --batch 25
 if errorlevel 1 ( echo. & echo  [ERROR] 토픽 분류 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
 
+:: [4.47~4.49/5] 전월 대비 신규·급증 판정 (2026-12) - 키워드가 모두 확정된 뒤, 이 순서대로
+::   재집계(prev_recount.json) -> 전월 같은 주제 대조(같은 파일 갱신) -> 주제 묶음({월}/keyword_themes.json)
+echo.
+echo  [4.47/5] 신규 이름 키워드 전월 재집계 중...
+python scripts\quota_retry.py -- python scripts\recount_prev_new.py --brand "!BRAND!" --month "!MONTH!"
+if errorlevel 1 ( echo. & echo  [ERROR] 전월 재집계 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
+
+echo.
+echo  [4.48/5] 전월 같은 주제 키워드 대조 중...
+python scripts\quota_retry.py -- python scripts\match_prev_topics.py --brand "!BRAND!" --month "!MONTH!"
+if errorlevel 1 ( echo. & echo  [ERROR] 전월 주제 대조 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
+
+echo.
+echo  [4.49/5] 키워드 주제 묶음 생성 중...
+python scripts\quota_retry.py -- python scripts\build_keyword_themes.py --brand "!BRAND!" --month "!MONTH!"
+if errorlevel 1 ( echo. & echo  [ERROR] 주제 묶음 생성 실패 - Claude 연결/한도 확인 후 재실행. 배포 중단. & pause & exit /b 1 )
+
 :: [4.5/5] 전월 KPI 재연결 (summary MoM + 상품 prev_*)
 ::   process_data 는 원본 prev CSV(정리·채널 병합 전) 기준으로 mom_* 를 계산해 틀린 값을 남긴다.
 ::   전월 summary.json / products.json 기준으로 다시 맞춘다(validate_data [5/5] 가 불일치를 FAIL 처리).
