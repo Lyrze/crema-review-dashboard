@@ -598,6 +598,9 @@ python scripts/auto_reverify_loop.py --brand 슬룸 --months 2026-04,2026-05,202
 - 주제 묶음은 **월별 파일**이다. 공용 `docs/data/{브랜드}/keyword_themes.json` 은 월별 파일이 없는 2026-11 이전 달
   전용이니 고치지 말 것(고치면 지난달 카드가 바뀐다).
 - 스마트스토어·쿠팡 병합 등으로 keywords.json 이 바뀌면 **세 스크립트를 `--brand --month` 로 순서대로 다시 실행**한다.
+- 키워드 Top10 차트의 🆕·▲·▼ 도 같은 결과를 쓴다(`compareKwThemes()` 한 곳에서만 판정). 막대는 키워드 건수, 표시는
+  **주제 전체**의 증감이라 같은 주제 키워드는 표시가 같다. 🆕 는 전월에 없었다고 확인된 경우만(prev_recount 가 없는
+  2026-09 이전 달의 새 이름은 표시 없음). 첫 달·주제 표 없음·기간 필터 중에는 표시하지 않는다.
 - 시험: `python scripts/test_monthly_rules.py` (AI 호출 없음)
 
 ---
