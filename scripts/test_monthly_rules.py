@@ -124,27 +124,33 @@ class NewSurge(Base):
 class Top10Mark(unittest.TestCase):
     """docs/index.html 의 주제 비교(compareKwThemes) + Top10 표시(kwDeltaMark)"""
 
-    def test_mark_follows_theme(self):
+    def marks(self, cur, prev, recount_, theme):
         html = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(encoding="utf-8")
         fns = "\n".join(re.search(rf"^function {n}\(.*?^}}", html, re.M | re.S).group(0)
                         for n in ("kwDeltaMark", "compareKwThemes"))
-
-        def kw(w, *ids):
-            return {"word": w, "all_review_ids": list(ids)}
-        cur = {"praise": [kw("목 통증", 1, 2), kw("발 통증", 2, 3), kw("진짜신규", 4, 5), kw("미확인", 6, 7),
-                          kw("한건", 8), kw("재집계", 9, 10), kw("같음", 11)]}
-        prev = {"praise": [kw("통증", 91, 92, 93, 94), kw("같음", 95)]}
-        recount_ = {"counts": {"진짜신규": {"type": "praise", "ids": []}, "재집계": {"type": "praise", "ids": [96]}}}
-        theme = {"praise": {"통증 완화": ["통증", "목 통증", "발 통증"]}}
+        bi = [{"praise": [{"word": w, "all_review_ids": ids} for w, ids in d.items()]} for d in (cur, prev)]
         js = fns + f"""
-        var r=compareKwThemes({json.dumps(cur)},{json.dumps(prev)},{json.dumps(recount_)},{json.dumps(theme)},{{}},null,null);
-        var o={{}}; Object.keys(r.of.praise).forEach(function(w){{ o[w]=kwDeltaMark(r.of.praise[w]).trim(); }});
-        console.log(JSON.stringify(o));"""
+        var r=compareKwThemes({json.dumps(bi[0])},{json.dumps(bi[1])},{json.dumps(recount_)},{json.dumps(theme)},{{}},null,null);
+        var o={{}}; {json.dumps(list(cur))}.forEach(function(w){{ o[w]=kwDeltaMark(r.of.praise[w]).trim(); }});
+        console.log(JSON.stringify([o,r.cards.length]));"""
         out = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, encoding="utf-8", check=True).stdout
-        self.assertEqual(json.loads(out), {
-            "목 통증": "▼-1", "발 통증": "▼-1",   # 같은 주제는 같은 표시(리뷰 2 는 한 번만 셈)
-            "진짜신규": "🆕", "미확인": "", "한건": "",   # 전월에 없었다고 확인된 2건 이상만 신규
-            "재집계": "▲+1", "같음": "＝"})
+        return json.loads(out)
+
+    def test_mark_only_for_new_or_surge_cards(self):
+        got, cards = self.marks(
+            {"목 통증": [1, 2, 3, 4], "발 통증": [4, 5, 6, 7], "신규": [8, 9], "한건": [10], "재집계": [11, 12],
+             "소폭증가": [13, 14, 15, 16], "같음": [17], "감소": [18]},
+            {"통증": [91, 92], "소폭증가": [93], "같음": [94], "감소": [95, 96, 97]},
+            {"counts": {"재집계": {"type": "praise", "ids": [98]}}},
+            {"praise": {"통증 완화": ["통증", "목 통증", "발 통증"]}})
+        self.assertEqual(got, {
+            "목 통증": "▲+5", "발 통증": "▲+5",   # 주제 합집합 2→7(리뷰 4 는 한 번만), 같은 주제는 같은 표시
+            "신규": "🆕", "한건": "", "재집계": "", "소폭증가": "", "같음": "", "감소": ""})
+        self.assertEqual(cards, 2)
+
+    def test_no_mark_beyond_visible_cards(self):
+        got, cards = self.marks({f"k{i}": [i * 2, i * 2 + 1] for i in range(13)}, {}, None, {})
+        self.assertEqual((cards, sum(v == "🆕" for v in got.values())), (12, 12))
 
 
 if __name__ == "__main__":
